@@ -254,7 +254,8 @@
   .site-nav__link {
     padding: var(--space-sm);
     border-bottom: 0;
-    border-radius: var(--radius-sm);
+    /* Only the top corners are rounded, so the orange line below is straight */
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
   }
 
   .site-nav__link:focus-visible {
