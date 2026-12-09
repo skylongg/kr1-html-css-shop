@@ -20,7 +20,7 @@ export default function HeaderActions() {
       <a className="header-actions__link header-actions__link--account" href="account.html" aria-label={accountLabel} title={accountLabel}>
         <UserIcon />
       </a>
-      <a className="header-actions__link" href="account.html#/favorites" aria-label={favoritesLabel} title={favoritesLabel}>
+      <a className="header-actions__link" href="catalog.html?favorites=1" aria-label={favoritesLabel} title={favoritesLabel}>
         <HeartIcon />
         {favorites.length > 0 && <span className="header-actions__count" aria-hidden="true">{favorites.length}</span>}
       </a>

@@ -6,6 +6,7 @@ export const INITIAL_FILTERS = {
   maxPrice: '',
   onlyAvailable: false,
   onlySale: false,
+  onlyFavorites: false,
   sort: 'default',
 };
 
@@ -15,7 +16,8 @@ export function getCategories(products) {
 }
 
 // Keep only the products that match all filters.
-export function filterProducts(products, filters) {
+// favorites: ids of the favorite products, for the "Только избранное" filter.
+export function filterProducts(products, filters, favorites = []) {
   const query = filters.search.trim().toLowerCase();
 
   return products.filter((product) => {
@@ -25,8 +27,9 @@ export function filterProducts(products, filters) {
     const matchesMax = filters.maxPrice === '' || product.price <= Number(filters.maxPrice);
     const matchesStock = !filters.onlyAvailable || product.isAvailable;
     const matchesSale = !filters.onlySale || product.oldPrice !== null;
+    const matchesFavorite = !filters.onlyFavorites || favorites.includes(product.id);
 
-    return matchesSearch && matchesCategory && matchesMin && matchesMax && matchesStock && matchesSale;
+    return matchesSearch && matchesCategory && matchesMin && matchesMax && matchesStock && matchesSale && matchesFavorite;
   });
 }
 
