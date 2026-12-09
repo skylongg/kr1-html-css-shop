@@ -1,0 +1,149 @@
+/*
+  Адаптивные стили.
+  Подход Mobile First: базовые стили в style.css рассчитаны на телефон,
+  здесь раскладка расширяется через медиазапросы min-width.
+
+  Точки перелома:
+  640px  — большой телефон и маленький планшет;
+  768px  — планшет;
+  1024px — небольшой desktop;
+  1200px — широкий desktop.
+*/
+
+/* ===============================
+   640px: большой телефон
+   =============================== */
+
+@media (min-width: 640px) {
+  /* Two columns of cards */
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Filter groups in one row above the products */
+  .filters-form {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .filters-form__submit {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+
+/* ===============================
+   768px: планшет
+   =============================== */
+
+@media (min-width: 768px) {
+  main {
+    padding: var(--space-lg);
+  }
+
+  .site-header__inner {
+    padding: var(--space-md) var(--space-lg);
+  }
+
+  .site-nav__list {
+    gap: var(--space-sm);
+  }
+
+  .site-nav__link {
+    padding: var(--space-sm) 12px;
+  }
+
+  .hero {
+    padding: 48px var(--space-xl);
+  }
+
+  /* Three reviews in a row */
+  .reviews-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-lg);
+  }
+
+  /* Product page: image on the left, info on the right */
+  .product-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-xl);
+  }
+
+  /* Order form on order.html: fields in two columns */
+  .order-form--card {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-lg);
+    padding: var(--space-lg);
+  }
+
+  /* Note, wide fields and buttons take the whole row */
+  .order-form__note,
+  .order-form__field--wide,
+  .order-form__actions {
+    grid-column: 1 / -1;
+  }
+
+  .order-dialog__inner {
+    padding: var(--space-lg);
+  }
+
+  .to-top {
+    right: var(--space-xl);
+    bottom: var(--space-xl);
+  }
+}
+
+/* ===============================
+   1024px: desktop
+   =============================== */
+
+@media (min-width: 1024px) {
+  /* Three columns of cards */
+  .products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-lg);
+  }
+
+  /* Catalog: filters on the left, products on the right */
+  .catalog-layout {
+    grid-template-columns: 260px minmax(0, 1fr);
+    grid-template-areas: "filters products";
+  }
+
+  /* Sticky filters stay on screen while scrolling */
+  .catalog-filters {
+    position: sticky;
+    top: var(--space-md);
+  }
+
+  /* In the narrow column the filter groups go one under another */
+  .filters-form {
+    grid-template-columns: 1fr;
+  }
+
+  /* Order page: form on the left, steps on the right */
+  .order-layout {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+/* ===============================
+   1200px: широкий desktop
+   =============================== */
+
+@media (min-width: 1200px) {
+  /*
+    Logo and menu fit in one row, so the header
+    stays at the top while scrolling.
+  */
+  .site-header {
+    position: sticky;
+    top: 0;
+  }
+
+  /* Filters stop below the sticky header */
+  .catalog-filters {
+    top: calc(var(--header-height) + var(--space-md));
+  }
+}
