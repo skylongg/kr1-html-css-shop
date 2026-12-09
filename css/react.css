@@ -69,6 +69,12 @@
   color: var(--color-muted);
 }
 
+/* Narrower card buttons: "Подробнее" and "В корзину" fit in one row */
+.product-card__actions .button {
+  padding-right: 14px;
+  padding-left: 14px;
+}
+
 /* ===============================
    2. Кнопки в шапке
    =============================== */
@@ -501,10 +507,97 @@
   font-weight: 700;
 }
 
+/* ===============================
+   6. Сравнение товаров
+   =============================== */
+
+/* "Сравнить" checkbox under the card buttons */
+.compare-check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: 14px;
+  color: var(--color-muted);
+  cursor: pointer;
+}
+
+.compare-check input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+
+.compare-check--disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Bar above the list, stays on screen while the list scrolls */
+.compare-bar {
+  position: sticky;
+  top: var(--space-sm);
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm) var(--space-md);
+  margin-bottom: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow);
+}
+
+.compare-bar__text {
+  margin: 0;
+}
+
+/* Names of the chosen products on a new line */
+.compare-bar__names {
+  display: block;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.compare-bar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+/* The table needs a wider dialog */
+.compare-dialog {
+  width: min(100% - 32px, 960px);
+}
+
+.compare-table {
+  min-width: 560px;
+}
+
+.compare-table__image {
+  display: block;
+  width: 120px;
+  height: auto;
+  border-radius: var(--radius-sm);
+}
+
+/* The lowest price and the highest rating */
+.compare-table__best {
+  font-weight: 700;
+  color: var(--color-success);
+}
+
 @media (min-width: 1200px) {
   /* Wide screen: logo, menu and buttons in one row */
   .header-actions {
     order: 1;
     margin-left: 0;
+  }
+
+  /* The bar stops below the sticky header */
+  .compare-bar {
+    top: calc(var(--header-height) + var(--space-sm));
   }
 }

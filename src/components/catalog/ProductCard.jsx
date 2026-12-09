@@ -1,5 +1,6 @@
 import { formatPrice } from '../../utils/format.js';
 import AddToCartButton from '../cart/AddToCartButton.jsx';
+import CompareButton from '../compare/CompareButton.jsx';
 import FavoriteButton from '../favorites/FavoriteButton.jsx';
 
 // Badge text and card modifier for each label from products.json.
@@ -10,7 +11,8 @@ const LABELS = {
 };
 
 // One product card. The same BEM classes as the static cards.
-export default function ProductCard({ product }) {
+// withCompare: show the "Сравнить" checkbox (only in the catalog).
+export default function ProductCard({ product, withCompare }) {
   const label = product.isAvailable ? LABELS[product.label] : null;
 
   let className = 'product-card';
@@ -49,6 +51,7 @@ export default function ProductCard({ product }) {
         <a className="button button--secondary" href="product.html">Подробнее</a>
         <AddToCartButton productId={product.id} isAvailable={product.isAvailable} />
       </div>
+      {withCompare && <CompareButton productId={product.id} />}
     </article>
   );
 }
