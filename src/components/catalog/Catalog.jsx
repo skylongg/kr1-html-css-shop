@@ -1,18 +1,32 @@
 import { useState } from 'react';
+import { useLocalStorage } from '../../hooks/useLocalStorage.js';
 import { useProducts } from '../../hooks/useProducts.js';
+import { FAVORITES_KEY } from '../../storageKeys.js';
 import { INITIAL_FILTERS, filterProducts, getCategories, sortProducts } from '../../utils/catalog.js';
 import { plural } from '../../utils/format.js';
 import CompareBar from '../compare/CompareBar.jsx';
 import CatalogControls from './CatalogControls.jsx';
 import ProductList from './ProductList.jsx';
 
+// catalog.html?favorites=1 opens the catalog with the "Только избранное" filter.
+function getStartFilters() {
+  const params = new URLSearchParams(window.location.search);
+  return { ...INITIAL_FILTERS, onlyFavorites: params.get('favorites') === '1' };
+}
+
 // Catalog page: filters on the left, product list on the right.
 export default function Catalog() {
   const { products, isLoading, error, retry } = useProducts();
-  const [filters, setFilters] = useState(INITIAL_FILTERS);
+  const [filters, setFilters] = useState(getStartFilters);
+  const [favorites] = useLocalStorage(FAVORITES_KEY, []);
 
   // The list is calculated on every render from the products and filters.
-  const visibleProducts = sortProducts(filterProducts(products, filters), filters.sort);
+  const visibleProducts = sortProducts(filterProducts(products, filters, favorites), filters.sort);
+
+  // The empty list explains why it is empty
+  const emptyText = filters.onlyFavorites && favorites.length === 0
+    ? 'В избранном пока нет товаров. Нажмите на сердечко у товара, чтобы добавить его.'
+    : 'По вашему запросу ничего не найдено. Попробуйте изменить фильтры.';
 
   function resetFilters() {
     setFilters(INITIAL_FILTERS);
@@ -31,7 +45,7 @@ export default function Catalog() {
   } else if (visibleProducts.length === 0) {
     content = (
       <div className="catalog-message">
-        <p>По вашему запросу ничего не найдено. Попробуйте изменить фильтры.</p>
+        <p>{emptyText}</p>
         <button className="button button--secondary" type="button" onClick={resetFilters}>Сбросить фильтры</button>
       </div>
     );
@@ -46,6 +60,7 @@ export default function Catalog() {
         <CatalogControls
           filters={filters}
           categories={getCategories(products)}
+          favoritesCount={favorites.length}
           onChange={setFilters}
           onReset={resetFilters}
         />

@@ -1,6 +1,6 @@
 // Filters form. It does not keep its own state:
 // values come from Catalog, changes go back through onChange.
-export default function CatalogControls({ filters, categories, onChange, onReset }) {
+export default function CatalogControls({ filters, categories, favoritesCount, onChange, onReset }) {
   // One handler for all fields: the field name is the filter name.
   function handleChange(event) {
     const { name, type, value, checked } = event.target;
@@ -12,8 +12,15 @@ export default function CatalogControls({ filters, categories, onChange, onReset
     event.preventDefault();
   }
 
+  // The filters are reset through the state. Without preventDefault the browser
+  // would also return the fields to their first values (?favorites=1 checks a box).
+  function handleReset(event) {
+    event.preventDefault();
+    onReset();
+  }
+
   return (
-    <form className="filters-form" onSubmit={handleSubmit} onReset={onReset}>
+    <form className="filters-form" onSubmit={handleSubmit} onReset={handleReset}>
       <div className="filters-form__group">
         <label className="filters-form__legend" htmlFor="catalog-search">Поиск</label>
         <input
@@ -84,6 +91,10 @@ export default function CatalogControls({ filters, categories, onChange, onReset
         <label className="filters-form__label">
           <input name="onlySale" type="checkbox" checked={filters.onlySale} onChange={handleChange} />
           {' '}Только со скидкой
+        </label>
+        <label className="filters-form__label">
+          <input name="onlyFavorites" type="checkbox" checked={filters.onlyFavorites} onChange={handleChange} />
+          {' '}Только избранное ({favoritesCount})
         </label>
       </fieldset>
 
