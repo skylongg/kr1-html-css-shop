@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="css/responsive.css?v=7">
   <script src="js/menu.js?v=7" defer></script>
   <script src="js/data.js?v=7" defer></script>
-  <script src="js/main.js?v=7" defer></script>
+  <script src="js/main.js?v=8" defer></script>
 </head>
 <body>
 
@@ -126,10 +126,10 @@
               pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$"
               autocomplete="tel"
               aria-describedby="order-phone-error order-phone-hint"
-              data-error="Введите телефон в формате +7 (900) 000-00-00."
+              data-error="Введите номер полностью: 10 цифр после +7."
               required
             >
-            <small class="order-form__hint" id="order-phone-hint">Формат: +7 (900) 000-00-00</small>
+            <small class="order-form__hint" id="order-phone-hint">Номер оформится сам: можно ввести 89001234567 или +79001234567.</small>
             <p class="order-form__error" id="order-phone-error"></p>
           </div>
 

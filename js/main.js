@@ -261,6 +261,57 @@ function getOrderProduct() {
   return orderForm.elements['selected-product'].value;
 }
 
+// Phone mask: digits are shown as +7 (900) 123-45-67 while typing.
+// "+79001234567", "8 900 123 45 67" and "9001234567" give the same result.
+function formatPhone(value) {
+  let digits = value.replace(/\D/g, '');
+
+  if (digits === '') {
+    return '';
+  }
+
+  // The first 7 or 8 is the country code, it is always shown as +7
+  if (digits[0] === '7' || digits[0] === '8') {
+    digits = digits.slice(1);
+  }
+
+  digits = digits.slice(0, 10);
+
+  let result = '+7 (' + digits.slice(0, 3);
+
+  if (digits.length > 3) {
+    result += ') ' + digits.slice(3, 6);
+  }
+
+  if (digits.length > 6) {
+    result += '-' + digits.slice(6, 8);
+  }
+
+  if (digits.length > 8) {
+    result += '-' + digits.slice(8, 10);
+  }
+
+  return result;
+}
+
+const phoneInput = document.getElementById('order-phone');
+
+if (phoneInput) {
+  phoneInput.addEventListener('input', (event) => {
+    // While deleting the text is not changed, so Backspace works as usual
+    if (event.inputType && event.inputType.startsWith('delete')) {
+      return;
+    }
+
+    phoneInput.value = formatPhone(phoneInput.value);
+  });
+
+  // After leaving the field the number is formatted completely
+  phoneInput.addEventListener('blur', () => {
+    phoneInput.value = formatPhone(phoneInput.value);
+  });
+}
+
 // The form is on index.html (in the dialog) and on order.html.
 if (orderForm) {
   // Hide the error as soon as the field is filled correctly.
