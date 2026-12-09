@@ -314,6 +314,15 @@ a:focus-visible {
   box-shadow: 0 1px 0 var(--color-navy-line);
 }
 
+/*
+  With JavaScript the menu is hidden behind a button,
+  the header is short, so it can stay at the top on a phone too.
+*/
+.js .site-header {
+  position: sticky;
+  top: 0;
+}
+
 /* Anchor jumps stop below the fixed header */
 [id] {
   scroll-margin-top: calc(var(--header-height) + var(--space-md));
@@ -327,7 +336,7 @@ a:focus-visible {
   /* Same content width as the sections below: padding is added on top */
   max-width: calc(var(--container-width) + 2 * var(--space-lg));
   margin: 0 auto;
-  padding: 12px var(--space-md);
+  padding: 10px var(--space-md);
   /* Flexbox: logo on the left, menu on the right */
   display: flex;
   flex-wrap: wrap;
@@ -364,31 +373,121 @@ a:focus-visible {
 }
 
 /*
-  Flexbox: menu items in a row that wraps when needed.
+  Menu button (burger). It is shown only with JavaScript
+  and only on narrow screens (hidden from 1200px in responsive.css).
+*/
+.site-header__toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--color-on-dark);
+  background-color: transparent;
+  border: 1px solid var(--color-navy-line);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.js .site-header__toggle {
+  display: inline-flex;
+}
+
+.site-header__toggle:hover {
+  background-color: var(--color-navy-light);
+}
+
+.site-header__toggle:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 3px;
+}
+
+/* Three lines of the burger; in the open menu they turn into a cross */
+.site-header__toggle-icon,
+.site-header__toggle-icon::before,
+.site-header__toggle-icon::after {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background-color: currentColor;
+  border-radius: 2px;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.site-header__toggle-icon {
+  position: relative;
+}
+
+.site-header__toggle-icon::before,
+.site-header__toggle-icon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.site-header__toggle-icon::before {
+  top: -7px;
+}
+
+.site-header__toggle-icon::after {
+  top: 7px;
+}
+
+.site-header--open .site-header__toggle-icon {
+  background-color: transparent;
+}
+
+.site-header--open .site-header__toggle-icon::before {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.site-header--open .site-header__toggle-icon::after {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/*
+  On a narrow screen the menu is a list under the logo.
+  Without JavaScript it is always visible,
+  with JavaScript it opens by the button.
+*/
+.site-nav {
+  width: 100%;
+}
+
+.js .site-nav {
+  display: none;
+}
+
+.js .site-header--open .site-nav {
+  display: block;
+  /* A long menu scrolls on a low screen (phone turned sideways) */
+  max-height: calc(100vh - 64px);
+  overflow-y: auto;
+}
+
+/*
+  Menu items one under another.
   Default list margins and markers are removed.
 */
 .site-nav__list {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-xs);
-  padding: 0;
+  flex-direction: column;
+  padding: 0 0 var(--space-sm);
   margin: 0;
   list-style: none;
 }
 
 /*
-  Menu links. inline-block lets the link take padding,
-  which enlarges the click area.
+  Menu links: big rows that are easy to tap with a finger.
 */
 .site-nav__link {
-  display: inline-block;
-  padding: 4px 8px;
-  font-size: 15px;
+  display: block;
+  padding: 12px 4px;
   font-weight: 600;
   color: var(--color-on-dark-muted);
   text-decoration: none;
-  border-radius: var(--radius-sm);
+  border-bottom: 1px solid var(--color-navy-line);
 }
 
 /*
@@ -402,14 +501,14 @@ a:focus-visible {
 /* Orange focus is visible on the dark header */
 .site-nav__link:focus-visible {
   outline: 2px solid var(--color-brand);
-  outline-offset: 3px;
+  outline-offset: -2px;
 }
 
-/* Link to the current page: orange line at the bottom */
+/* Link to the current page: orange line on the left */
 .site-nav__link--active {
+  padding-left: 14px;
   color: var(--color-on-dark);
-  background-color: var(--color-navy-light);
-  box-shadow: inset 0 -3px 0 var(--color-brand);
+  box-shadow: inset 3px 0 0 var(--color-brand);
 }
 
 /*
@@ -474,8 +573,9 @@ a:focus-visible {
 /* Hero buttons in one row */
 .hero__actions {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-md);
+  /* On a phone the buttons go one under another and take the full width */
+  flex-direction: column;
+  gap: 12px;
 }
 
 /*
@@ -638,7 +738,8 @@ a:focus-visible {
 */
 .product-card__button {
   margin-top: auto;
-  align-self: flex-start;
+  /* Full width on a phone, easier to tap */
+  align-self: stretch;
 }
 
 /* Card buttons in one row at the bottom */
@@ -647,6 +748,11 @@ a:focus-visible {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-sm);
+}
+
+/* Card buttons share the row equally */
+.product-card__actions .button {
+  flex: 1 1 auto;
 }
 
 /* Badge pinned to the top-right corner of the card */
@@ -736,8 +842,21 @@ a:focus-visible {
   right: var(--space-md);
   bottom: var(--space-md);
   z-index: 10;
-  border-radius: 20px;
+  /* On a phone: a round button with the arrow only, it covers less text */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  font-size: 20px;
+  border-radius: 50%;
   box-shadow: var(--shadow);
+}
+
+/* The word "Наверх" is shown from 768px */
+.to-top__text {
+  display: none;
 }
 
 /*
@@ -903,8 +1022,9 @@ a:focus-visible {
 
 .product-details__actions {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-md);
+  /* On a phone the buttons go one under another and take the full width */
+  flex-direction: column;
+  gap: 12px;
 }
 
 /*
@@ -1054,22 +1174,26 @@ a:focus-visible {
 }
 
 .site-footer__item {
-  margin-bottom: var(--space-sm);
+  margin-bottom: var(--space-xs);
 }
 
 /* Contact: icon on the left, text on the right */
 .site-footer__item--contact {
   display: flex;
+  align-items: center;
+  min-height: 34px;
   gap: var(--space-sm);
 }
 
 .site-footer__icon {
   flex: none;
-  margin-top: 3px;
   color: var(--color-brand);
 }
 
 .site-footer__link {
+  /* Padding makes the link taller, easier to tap */
+  display: inline-block;
+  padding: var(--space-xs) 0;
   color: var(--color-on-dark-muted);
 }
 
@@ -1446,6 +1570,11 @@ a:focus-visible {
   flex-wrap: wrap;
   gap: var(--space-sm);
   margin-top: var(--space-lg);
+}
+
+/* On a phone the form buttons stretch to fill the rows */
+.order-form__actions .button {
+  flex: 1 1 auto;
 }
 
 /* In the dialog the buttons are right after the total */

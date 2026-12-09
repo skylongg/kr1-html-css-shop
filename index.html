@@ -2,6 +2,8 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
+  <!-- The "js" class is added before the page is drawn, so the menu does not jump -->
+  <script>document.documentElement.classList.add('js');</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Главная страница учебного интернет-магазина.">
   <meta property="og:type" content="website">
@@ -10,10 +12,11 @@
   <meta property="og:image" content="https://skylongg.github.io/kr1-html-css-shop/images/preview.jpg">
   <title>Учебный интернет-магазин</title>
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=5">
-  <link rel="stylesheet" href="css/responsive.css?v=5">
-  <script src="js/data.js?v=5" defer></script>
-  <script src="js/main.js?v=5" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/responsive.css?v=6">
+  <script src="js/menu.js?v=6" defer></script>
+  <script src="js/data.js?v=6" defer></script>
+  <script src="js/main.js?v=6" defer></script>
 </head>
 <body>
 
@@ -24,7 +27,11 @@
         <span>Shop<span class="site-header__logo-accent">Project</span></span>
       </a>
 
-      <nav class="site-nav" aria-label="Основная навигация">
+      <button class="site-header__toggle" type="button" aria-label="Меню" aria-expanded="false" aria-controls="site-nav">
+        <span class="site-header__toggle-icon" aria-hidden="true"></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
           <li class="site-nav__item">
             <a class="site-nav__link site-nav__link--active" href="index.html" aria-current="page">Главная</a>
@@ -273,7 +280,7 @@
     </div>
   </footer>
 
-  <a class="button button--primary to-top" href="#top"><span aria-hidden="true">↑</span> Наверх</a>
+  <a class="button button--primary to-top" href="#top" aria-label="Наверх"><span aria-hidden="true">↑</span> <span class="to-top__text">Наверх</span></a>
 
   <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
     <div class="order-dialog__inner">
@@ -432,7 +439,7 @@
               data-error="Нужно согласие на обработку данных."
               required
             >
-            Я согласен на обработку данных <span class="order-form__required" aria-hidden="true">*</span>
+            Я согласен на обработку данных&nbsp;<span class="order-form__required" aria-hidden="true">*</span>
           </label>
           <p class="order-form__error" id="order-agreement-error"></p>
         </div>
