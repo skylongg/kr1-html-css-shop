@@ -710,6 +710,199 @@
   color: var(--color-muted);
 }
 
+/* ===============================
+   8. Чат поддержки
+   =============================== */
+
+/* Button and panel in the bottom-left corner ("Наверх" is on the right) */
+.chat {
+  position: fixed;
+  left: var(--space-md);
+  bottom: var(--space-md);
+  z-index: 15;
+}
+
+.chat__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+.chat__panel {
+  display: flex;
+  flex-direction: column;
+  width: min(calc(100vw - 32px), 360px);
+  height: min(70vh, 540px);
+  margin-bottom: var(--space-sm);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow);
+}
+
+.chat__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  color: var(--color-on-dark);
+  background-color: var(--color-navy);
+}
+
+.chat__title {
+  margin: 0;
+  font-size: 18px;
+}
+
+.chat__status {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-on-dark-muted);
+}
+
+.chat__close {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--color-on-dark);
+  background-color: transparent;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.chat__close:hover {
+  background-color: var(--color-navy-light);
+}
+
+.chat__close:focus-visible {
+  outline: 2px solid var(--color-brand);
+}
+
+/* Messages scroll inside the panel */
+.chat__messages {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  overflow-y: auto;
+  padding: var(--space-md);
+  background-color: var(--color-surface);
+}
+
+.chat__message {
+  max-width: 85%;
+  padding: var(--space-sm) 12px;
+  border-radius: var(--radius-md);
+}
+
+/* Bot on the left, user on the right */
+.chat__message--bot {
+  align-self: flex-start;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+}
+
+.chat__message--user {
+  align-self: flex-end;
+  color: var(--color-white);
+  background-color: var(--color-primary);
+}
+
+.chat__text {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.chat__time {
+  display: block;
+  font-size: 12px;
+  text-align: right;
+  opacity: 0.8;
+}
+
+.chat__typing {
+  margin: 0;
+  font-size: 14px;
+  font-style: italic;
+  color: var(--color-muted);
+}
+
+/* Quick questions */
+.chat__quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-md) 0;
+}
+
+.chat__chip {
+  padding: 4px 10px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--color-primary);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-primary);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.chat__chip:hover {
+  background-color: var(--color-surface-accent);
+}
+
+.chat__chip:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.chat__chip:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.chat__form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+}
+
+/* Small label above the input */
+.chat__label {
+  width: 100%;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.chat__input {
+  flex: 1;
+  min-width: 0;
+}
+
+.chat__clear {
+  align-self: center;
+  margin-bottom: var(--space-sm);
+  padding: 0;
+  font: inherit;
+  font-size: 13px;
+  color: var(--color-muted);
+  background: none;
+  border: none;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.chat__clear:hover {
+  color: var(--color-primary);
+}
+
 @media (min-width: 1200px) {
   /* Wide screen: logo, menu and buttons in one row */
   .header-actions {

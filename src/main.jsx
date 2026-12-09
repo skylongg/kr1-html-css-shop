@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import Account from './components/account/Account.jsx';
 import AddToCartButton from './components/cart/AddToCartButton.jsx';
 import CartDrawer from './components/cart/CartDrawer.jsx';
+import ChatWidget from './components/chat/ChatWidget.jsx';
 import Catalog from './components/catalog/Catalog.jsx';
 import FavoriteButton from './components/favorites/FavoriteButton.jsx';
 import HeaderActions from './components/header/HeaderActions.jsx';
@@ -30,6 +31,7 @@ mount('#header-actions-root', <HeaderActions />);
 mount('#catalog-root', <Catalog />);
 mount('#account-root', <Account />);
 mount('#cart-root', <CartDrawer />);
+mount('#chat-root', <ChatWidget />);
 mount('#reviews-root', <Reviews />);
 
 // Hearts on the static product cards: <div data-favorite="3"></div>.
