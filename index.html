@@ -9,6 +9,7 @@
   <meta property="og:description" content="Учебный frontend-проект интернет-магазина.">
   <meta property="og:image" content="https://skylongg.github.io/kr1-html-css-shop/images/preview.jpg">
   <title>Учебный интернет-магазин</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css?v=4">
   <link rel="stylesheet" href="css/responsive.css?v=4">
   <script src="js/main.js?v=3" defer></script>
@@ -227,7 +228,7 @@
     <p>Дисциплина: Фронтенд и бэкенд разработка</p>
   </footer>
 
-  <a class="button button--primary to-top" href="#top">↑ Наверх</a>
+  <a class="button button--primary to-top" href="#top"><span aria-hidden="true">↑</span> Наверх</a>
 
   <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
     <div class="order-dialog__inner">
@@ -245,6 +246,7 @@
           </div>
 
           <div class="quantity">
+            <label class="quantity__label" for="order-quantity">Количество</label>
             <button class="button button--secondary quantity__button" type="button" data-step="-1" aria-label="Уменьшить количество">&minus;</button>
             <input
               class="quantity__input"
@@ -254,7 +256,6 @@
               min="1"
               max="10"
               value="1"
-              aria-label="Количество"
             >
             <button class="button button--secondary quantity__button" type="button" data-step="1" aria-label="Увеличить количество">+</button>
           </div>

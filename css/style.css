@@ -1098,11 +1098,16 @@ a:focus-visible {
   color: var(--color-muted);
 }
 
-/* Quantity: "−" [1] "+" */
+/* Quantity: label, "−" [1] "+" */
 .quantity {
   display: flex;
   align-items: center;
   gap: var(--space-xs);
+}
+
+.quantity__label {
+  margin-right: var(--space-xs);
+  color: var(--color-muted);
 }
 
 .quantity__button {
