@@ -6,7 +6,7 @@ import Field from '../form/Field.jsx';
 import PhoneField from '../form/PhoneField.jsx';
 
 // Contact details for the order. A signed-in user gets the fields filled in.
-export default function CheckoutForm({ delivery, onDeliveryChange, onSubmit, onBack }) {
+export default function CheckoutForm({ delivery, isSending, onDeliveryChange, onSubmit, onBack }) {
   const [user] = useLocalStorage(USER_KEY, null);
   const [values, setValues] = useState({
     name: user ? user.name : '',
@@ -39,7 +39,7 @@ export default function CheckoutForm({ delivery, onDeliveryChange, onSubmit, onB
   }
 
   return (
-    <form className="order-form cart-checkout" id="cart-checkout-form" onSubmit={handleSubmit} noValidate>
+    <form className="order-form cart-checkout" id="cart-checkout-form" onSubmit={handleSubmit} noValidate aria-busy={isSending}>
       <h3 className="cart-checkout__title">Оформление заказа</h3>
 
       <Field id="checkout-name" label="Имя" name="name" autoComplete="given-name" required
@@ -67,7 +67,7 @@ export default function CheckoutForm({ delivery, onDeliveryChange, onSubmit, onB
         placeholder="Например, удобное время для звонка" value={values.comment} onChange={handleChange} />
 
       <div className="order-form__actions">
-        <button className="button button--secondary" type="button" onClick={onBack}>Назад к корзине</button>
+        <button className="button button--secondary" type="button" onClick={onBack} disabled={isSending}>Назад к корзине</button>
       </div>
     </form>
   );

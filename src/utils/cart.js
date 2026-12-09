@@ -12,6 +12,13 @@ export function openCart() {
   window.dispatchEvent(new Event(OPEN_CART_EVENT));
 }
 
+// Event after "В корзину": the notice at the bottom of the screen shows it.
+export const CART_ADDED_EVENT = 'shop-cart-added';
+
+export function notifyAdded(productId) {
+  window.dispatchEvent(new CustomEvent(CART_ADDED_EVENT, { detail: productId }));
+}
+
 // Cart in localStorage: [{ id, quantity }]. Here it is joined with the products.
 export function getCartLines(cart, products) {
   return cart

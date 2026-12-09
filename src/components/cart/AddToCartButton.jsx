@@ -1,6 +1,6 @@
 import { useLocalStorage } from '../../hooks/useLocalStorage.js';
 import { CART_KEY } from '../../storageKeys.js';
-import { addItem, openCart } from '../../utils/cart.js';
+import { addItem, notifyAdded, openCart } from '../../utils/cart.js';
 
 // "В корзину" button. If the product is already in the cart,
 // the button opens the cart panel.
@@ -24,8 +24,13 @@ export default function AddToCartButton({ productId, isAvailable = true }) {
     );
   }
 
+  function handleAdd() {
+    setCart((items) => addItem(items, productId));
+    notifyAdded(productId);
+  }
+
   return (
-    <button className="button button--primary" type="button" onClick={() => setCart((items) => addItem(items, productId))}>
+    <button className="button button--primary" type="button" onClick={handleAdd}>
       В корзину
     </button>
   );
