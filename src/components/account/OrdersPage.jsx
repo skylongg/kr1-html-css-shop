@@ -54,6 +54,7 @@ export default function OrdersPage() {
                 </li>
               ))}
             </ul>
+            {order.discount > 0 && <p>Скидка по промокоду {order.promo}: −{formatPrice(order.discount)}</p>}
             <p className="order-card__total">Итого: {formatPrice(order.total)}</p>
             <button className="button button--secondary" type="button" onClick={() => repeatOrder(order)}>
               Повторить заказ

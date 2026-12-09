@@ -1,6 +1,9 @@
-// Delivery rules, the same as in the order dialog on the home page.
+// Delivery rules and the promo code. Earlier they were in the order dialog
+// on the home page, now the products are ordered through the cart.
 export const COURIER_PRICE = 300;
 export const FREE_DELIVERY_FROM = 5000;
+export const PROMO_CODE = 'SHOP10';
+export const PROMO_DISCOUNT = 10;
 
 // Event that asks the cart panel to open (it can be sent from any component).
 export const OPEN_CART_EVENT = 'shop-open-cart';
@@ -28,6 +31,11 @@ export function sumLines(lines) {
 
 export function getDeliveryPrice(goodsSum, delivery) {
   return delivery === 'courier' && goodsSum < FREE_DELIVERY_FROM ? COURIER_PRICE : 0;
+}
+
+// Discount in rubles: 10% of the products with the promo code.
+export function getDiscount(goodsSum, promo) {
+  return promo === PROMO_CODE ? Math.round(goodsSum * PROMO_DISCOUNT / 100) : 0;
 }
 
 // Add one item; a product that is already in the cart gets +1.
