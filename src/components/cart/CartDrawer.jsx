@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocalStorage } from '../../hooks/useLocalStorage.js';
 import { useProducts } from '../../hooks/useProducts.js';
-import { CART_KEY, ORDERS_KEY } from '../../storageKeys.js';
+import { CART_KEY, ORDERS_KEY, PROMO_KEY } from '../../storageKeys.js';
 import {
   FREE_DELIVERY_FROM, OPEN_CART_EVENT,
-  changeQuantity, getCartLines, getDeliveryPrice, removeItem, sumLines,
+  changeQuantity, getCartLines, getDeliveryPrice, getDiscount, removeItem, sumLines,
 } from '../../utils/cart.js';
 import { formatPrice } from '../../utils/format.js';
 import CartItem from './CartItem.jsx';
 import CheckoutForm from './CheckoutForm.jsx';
+import PromoField from './PromoField.jsx';
 
 // Cart panel on the right side of the screen.
 // <dialog> with showModal() keeps the focus inside and closes on Esc.
@@ -62,6 +63,7 @@ export default function CartDrawer() {
 function CartPanel({ onClose }) {
   const [cart, setCart] = useLocalStorage(CART_KEY, []);
   const [, setOrders] = useLocalStorage(ORDERS_KEY, []);
+  const [promo, setPromo] = useLocalStorage(PROMO_KEY, '');
   const { products, isLoading, error } = useProducts();
   // Step of the panel: 'cart', 'checkout' or 'done'.
   const [step, setStep] = useState('cart');
@@ -71,7 +73,8 @@ function CartPanel({ onClose }) {
   const lines = getCartLines(cart, products);
   const goodsSum = sumLines(lines);
   const deliveryPrice = getDeliveryPrice(goodsSum, delivery);
-  const total = goodsSum + deliveryPrice;
+  const discount = getDiscount(goodsSum, promo);
+  const total = goodsSum + deliveryPrice - discount;
 
   function placeOrder(contact) {
     const order = {
@@ -85,6 +88,8 @@ function CartPanel({ onClose }) {
       })),
       goodsSum,
       deliveryPrice,
+      promo,
+      discount,
       total,
       delivery,
       ...contact,
@@ -92,6 +97,7 @@ function CartPanel({ onClose }) {
 
     setOrders((orders) => [order, ...orders]);
     setCart([]);
+    setPromo('');
     setLastOrder(order);
     setStep('done');
   }
@@ -162,6 +168,7 @@ function CartPanel({ onClose }) {
               До бесплатной доставки курьером: {formatPrice(FREE_DELIVERY_FROM - goodsSum)}
             </p>
           )}
+          {step === 'cart' && <PromoField promo={promo} onApply={setPromo} />}
           <dl className="order-total">
             <div className="order-total__row">
               <dt>Товары</dt>
@@ -171,6 +178,12 @@ function CartPanel({ onClose }) {
               <dt>Доставка</dt>
               <dd>{formatPrice(deliveryPrice)}</dd>
             </div>
+            {discount > 0 && (
+              <div className="order-total__row">
+                <dt>Скидка по промокоду {promo}</dt>
+                <dd>−{formatPrice(discount)}</dd>
+              </div>
+            )}
             <div className="order-total__row order-total__row--main">
               <dt>Итого</dt>
               <dd>{formatPrice(total)}</dd>

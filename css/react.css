@@ -306,6 +306,22 @@
   min-height: 44px;
 }
 
+/* "В корзину" on the static cards (home page, similar products) */
+.product-card__cart {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 44px;
+}
+
+.product-card__cart .button {
+  flex: 1 1 auto;
+}
+
+/* Promo code above the total */
+.cart-promo {
+  margin-bottom: var(--space-md);
+}
+
 /* Panel on the right side, full height */
 .cart-drawer {
   width: min(100%, 440px);
