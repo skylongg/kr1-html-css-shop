@@ -1,21 +1,92 @@
 /* ===============================
+   0. Шрифты
+   =============================== */
+
+/*
+  Golos Text from the KR3 project, stored locally (license: fonts/OFL.txt).
+  Separate files for Cyrillic and Latin, the browser loads only what it needs.
+*/
+@font-face {
+  font-family: 'Golos Text';
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/golos-text-cyrillic-400-normal.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: 'Golos Text';
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/golos-text-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+2000-206F, U+2191, U+2212;
+}
+
+@font-face {
+  font-family: 'Golos Text';
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/golos-text-cyrillic-600-normal.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: 'Golos Text';
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/golos-text-latin-600-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+2000-206F, U+2191, U+2212;
+}
+
+@font-face {
+  font-family: 'Golos Text';
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/golos-text-cyrillic-700-normal.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: 'Golos Text';
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/golos-text-latin-700-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+2000-206F, U+2191, U+2212;
+}
+
+/* ===============================
    1. Переменные проекта
    =============================== */
 
 :root {
+  /* Colors from the KR3 project: dark navy and brand orange */
+  --color-navy: #0a1a34;
+  --color-navy-light: #132b54;
+  --color-navy-line: #24406f;
+  --color-on-dark: #ffffff;
+  --color-on-dark-muted: #c9d6ea;
+  --color-brand: #f2551b;
+
   /* Основные цвета проекта */
   --color-bg: #ffffff;
-  --color-text: #222222;
-  --color-muted: #666666;
-  --color-primary: #0057b8;
-  --color-primary-dark: #003f86;
-  --color-border: #dddddd;
-  --color-surface: #f7f7f7;
-  --color-surface-accent: #eef5ff;
-  --color-danger: #b00020;
-  --color-success: #168a2f;
-  --color-success-bg: #eefaf0;
+  --color-text: #0a1a34;
+  --color-muted: #4a5a72;
+  /* Darker orange: contrast with white is 5.2:1 */
+  --color-primary: #c2410c;
+  --color-primary-dark: #9a3412;
+  --color-border: #d3deec;
+  --color-field-border: #7a8ba5;
+  --color-surface: #f4fbff;
+  --color-surface-accent: #eef4fb;
+  --color-danger: #b42318;
+  --color-danger-bg: #fef3f2;
+  --color-success: #15803d;
+  --color-success-bg: #ecfdf3;
+  --color-star: #c77700;
   --color-white: #ffffff;
+
+  /* Шрифт */
+  --font-main: 'Golos Text', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 
   /* Отступы */
   --space-xs: 4px;
@@ -25,16 +96,16 @@
   --space-xl: 32px;
 
   /* Скругления */
-  --radius-sm: 6px;
+  --radius-sm: 4px;
   --radius-md: 8px;
-  --radius-lg: 12px;
+  --radius-lg: 16px;
 
   /* Размеры */
-  --container-width: 1100px;
+  --container-width: 1200px;
   --header-height: 72px;
 
   /* Shadow */
-  --shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  --shadow: 0 4px 12px rgba(10, 26, 52, 0.08), 0 12px 32px rgba(10, 26, 52, 0.08);
 }
 
 /* ===============================
@@ -63,10 +134,19 @@ html {
 */
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
-  line-height: 1.5;
+  font-family: var(--font-main);
+  line-height: 1.6;
   color: var(--color-text);
   background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Headings: bold, with a tighter line height */
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  font-weight: 700;
 }
 
 /*
@@ -122,10 +202,13 @@ a:focus-visible {
 */
 .button {
   display: inline-block;
-  padding: var(--space-sm) var(--space-md);
-  border: 1px solid transparent;
+  padding: 10px 20px;
+  border: 2px solid transparent;
   border-radius: var(--radius-sm);
   font: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
   transition: background-color 0.2s, color 0.2s;
@@ -135,6 +218,7 @@ a:focus-visible {
 .button--primary {
   color: var(--color-white);
   background-color: var(--color-primary);
+  border-color: var(--color-primary);
 }
 
 /*
@@ -145,18 +229,31 @@ a:focus-visible {
 .button--primary:hover {
   color: var(--color-white);
   background-color: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
 }
 
-/* Secondary button: outlined, filled on hover */
+/* Secondary button: navy outline, light fill on hover */
 .button--secondary {
-  color: var(--color-primary);
+  color: var(--color-text);
   background-color: transparent;
-  border-color: var(--color-primary);
+  border-color: var(--color-text);
 }
 
 .button--secondary:hover {
-  color: var(--color-white);
-  background-color: var(--color-primary);
+  color: var(--color-text);
+  background-color: var(--color-surface-accent);
+}
+
+/* Button on a dark background */
+.button--light {
+  color: var(--color-on-dark);
+  background-color: transparent;
+  border-color: var(--color-on-dark-muted);
+}
+
+.button--light:hover {
+  color: var(--color-navy);
+  background-color: var(--color-on-dark);
 }
 
 /* Pressed button */
@@ -177,13 +274,14 @@ a:focus-visible {
 */
 .button:disabled,
 .button--disabled {
-  opacity: 0.6;
+  opacity: 0.55;
   cursor: not-allowed;
 }
 
 /* Disabled button does not react to hover and click */
 .button--primary:disabled:hover {
   background-color: var(--color-primary);
+  border-color: var(--color-primary);
 }
 
 .button:disabled:active {
@@ -202,8 +300,9 @@ a:focus-visible {
   position: sticky;
   top: 0;
   z-index: 20;
-  background-color: var(--color-surface);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  color: var(--color-on-dark);
+  background-color: var(--color-navy);
+  box-shadow: 0 1px 0 var(--color-navy-line);
 }
 
 /* Anchor jumps stop below the fixed header */
@@ -216,7 +315,8 @@ a:focus-visible {
   чтобы оно не растягивалось слишком сильно на широких экранах.
 */
 .site-header__inner {
-  max-width: var(--container-width);
+  /* Same content width as the sections below: padding is added on top */
+  max-width: calc(var(--container-width) + 2 * var(--space-lg));
   margin: 0 auto;
   padding: var(--space-md) var(--space-lg);
   /* Flexbox: logo on the left, menu on the right */
@@ -231,9 +331,19 @@ a:focus-visible {
   Оформляем текстовый логотип.
 */
 .site-header__logo {
+  font-size: 20px;
   font-weight: 700;
-  color: var(--color-text);
+  color: var(--color-on-dark);
   text-decoration: none;
+}
+
+.site-header__logo:hover {
+  color: var(--color-on-dark);
+}
+
+/* Orange part of the logo */
+.site-header__logo-accent {
+  color: var(--color-brand);
 }
 
 /*
@@ -257,29 +367,32 @@ a:focus-visible {
 */
 .site-nav__link {
   display: inline-block;
-  padding: var(--space-sm) var(--space-md);
-  color: var(--color-primary);
+  padding: var(--space-sm) 12px;
+  font-weight: 600;
+  color: var(--color-on-dark-muted);
   text-decoration: none;
   border-radius: var(--radius-sm);
 }
 
 /*
-  Hover: highlight the menu item with a filled background.
+  Hover: white text on a lighter navy background.
 */
 .site-nav__link:hover {
-  color: var(--color-white);
-  background-color: var(--color-primary);
+  color: var(--color-on-dark);
+  background-color: var(--color-navy-light);
 }
 
+/* Orange focus is visible on the dark header */
 .site-nav__link:focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--color-brand);
   outline-offset: 3px;
 }
 
-/* Link to the current page */
+/* Link to the current page: orange line at the bottom */
 .site-nav__link--active {
-  color: var(--color-white);
-  background-color: var(--color-primary);
+  color: var(--color-on-dark);
+  background-color: var(--color-navy-light);
+  box-shadow: inset 0 -3px 0 var(--color-brand);
 }
 
 /*
@@ -319,9 +432,25 @@ a:focus-visible {
 .hero {
   max-width: var(--container-width);
   margin: 0 auto var(--space-xl);
-  padding: var(--space-xl) var(--space-lg);
-  background-color: var(--color-surface-accent);
+  padding: 48px var(--space-xl);
+  color: var(--color-on-dark);
+  background-color: var(--color-navy);
   border-radius: var(--radius-lg);
+}
+
+.hero h1 {
+  margin-top: 0;
+  font-size: 40px;
+}
+
+.hero p {
+  max-width: 640px;
+  color: var(--color-on-dark-muted);
+}
+
+/* Orange focus is visible on the dark hero */
+.hero .button:focus-visible {
+  outline-color: var(--color-brand);
 }
 
 /* Hero buttons in one row */
@@ -419,6 +548,11 @@ a:focus-visible {
   background-color: var(--color-muted);
 }
 
+/* "Скидка" badge */
+.product-card--discount .product-card__badge {
+  background-color: var(--color-danger);
+}
+
 .product-card--sold-out .product-card__title,
 .product-card--sold-out .product-card__price {
   color: var(--color-muted);
@@ -442,6 +576,7 @@ a:focus-visible {
 .product-card__category {
   margin: 0;
   font-size: 12px;
+  font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--color-muted);
@@ -449,6 +584,7 @@ a:focus-visible {
 
 .product-card__title {
   margin: 0;
+  font-size: 18px;
   color: var(--color-text);
 }
 
@@ -496,11 +632,12 @@ a:focus-visible {
   top: var(--space-sm);
   right: var(--space-sm);
   z-index: 1;
-  padding: 2px var(--space-sm);
+  padding: 2px 10px;
   font-size: 12px;
+  font-weight: 600;
   color: var(--color-white);
-  background-color: var(--color-danger);
-  border-radius: var(--radius-sm);
+  background-color: var(--color-primary);
+  border-radius: 999px;
 }
 
 /*
@@ -565,7 +702,7 @@ a:focus-visible {
 .filters-form__input {
   width: 100%;
   padding: 8px 10px;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-field-border);
   border-radius: var(--radius-sm);
   font: inherit;
 }
@@ -616,7 +753,7 @@ a:focus-visible {
 /* Stars */
 .review-card__rating span {
   font-size: 18px;
-  color: #c77700;
+  color: var(--color-star);
 }
 
 .review-card__text {
@@ -763,8 +900,8 @@ a:focus-visible {
 .product-table__head {
   padding: var(--space-sm) var(--space-md);
   text-align: left;
-  color: var(--color-white);
-  background-color: var(--color-primary);
+  color: var(--color-on-dark);
+  background-color: var(--color-navy);
 }
 
 .product-table__cell {
@@ -827,8 +964,14 @@ a:focus-visible {
   чтобы визуально отделить его от основного содержимого.
 */
 .site-footer {
-  padding: var(--space-lg);
-  background-color: var(--color-surface);
+  padding: var(--space-xl) var(--space-lg);
+  color: var(--color-on-dark-muted);
+  background-color: var(--color-navy);
+}
+
+.site-footer p {
+  max-width: var(--container-width);
+  margin: 0 auto var(--space-sm);
 }
 
 /* ===============================
@@ -947,7 +1090,7 @@ a:focus-visible {
   padding: var(--space-sm) var(--space-xs);
   font: inherit;
   text-align: center;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-field-border);
   border-radius: var(--radius-sm);
 }
 
@@ -1076,7 +1219,7 @@ a:focus-visible {
 .order-form__textarea {
   width: 100%;
   padding: 10px 12px;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-field-border);
   border-radius: var(--radius-sm);
   font: inherit;
 }
@@ -1141,7 +1284,7 @@ a:focus-visible {
 .order-form__select[aria-invalid="true"],
 .order-form__textarea[aria-invalid="true"] {
   border-color: var(--color-danger);
-  background-color: #fff5f6;
+  background-color: var(--color-danger-bg);
 }
 
 /* Bigger checkbox, easier to click */
