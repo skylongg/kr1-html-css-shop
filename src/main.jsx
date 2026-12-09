@@ -7,6 +7,7 @@ import ChatWidget from './components/chat/ChatWidget.jsx';
 import Catalog from './components/catalog/Catalog.jsx';
 import FavoriteButton from './components/favorites/FavoriteButton.jsx';
 import HeaderActions from './components/header/HeaderActions.jsx';
+import ProductQuiz from './components/quiz/ProductQuiz.jsx';
 import Reviews from './components/reviews/Reviews.jsx';
 
 // The site stays multi-page. On every page React finds the
@@ -33,6 +34,7 @@ mount('#account-root', <Account />);
 mount('#cart-root', <CartDrawer />);
 mount('#chat-root', <ChatWidget />);
 mount('#reviews-root', <Reviews />);
+mount('#quiz-root', <ProductQuiz />);
 
 // Hearts on the static product cards: <div data-favorite="3"></div>.
 mountAll('[data-favorite]', (container) => (
