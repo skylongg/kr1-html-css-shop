@@ -12,11 +12,11 @@
   <meta property="og:image" content="https://skylongg.github.io/kr1-html-css-shop/images/preview.jpg">
   <title>Учебный интернет-магазин</title>
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=6">
-  <link rel="stylesheet" href="css/responsive.css?v=6">
-  <script src="js/menu.js?v=6" defer></script>
-  <script src="js/data.js?v=6" defer></script>
-  <script src="js/main.js?v=6" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=7">
+  <link rel="stylesheet" href="css/responsive.css?v=7">
+  <script src="js/menu.js?v=7" defer></script>
+  <script src="js/data.js?v=7" defer></script>
+  <script src="js/main.js?v=7" defer></script>
 </head>
 <body>
 
@@ -61,35 +61,82 @@
 
   <main>
     <section class="hero">
-      <h1>Учебный интернет-магазин</h1>
-      <p>
-        Это стартовая страница учебного frontend-проекта.
-        В дальнейшем на её основе будет разработан многостраничный сайт
-        интернет-магазина или каталога услуг.
-      </p>
-      <div class="hero__actions">
-        <a class="button button--primary" href="#popular">Перейти к товарам</a>
-        <a class="button button--light" href="#reviews">Отзывы покупателей</a>
+      <div class="hero__content">
+        <h1 class="hero__title">Электроника и&nbsp;товары для&nbsp;дома</h1>
+        <p class="hero__text">
+          Учебный интернет-магазин: аксессуары для ноутбука, техника для дома
+          и полезные мелочи. Доставка за 1–3 дня, гарантия 12 месяцев.
+        </p>
+        <div class="hero__actions">
+          <a class="button button--primary" href="catalog.html">Перейти в каталог</a>
+          <a class="button button--light" href="#reviews">Отзывы покупателей</a>
+        </div>
+        <ul class="hero__stats">
+          <li class="hero__stat"><strong class="hero__stat-value">от 900 руб.</strong> цены на товары</li>
+          <li class="hero__stat"><strong class="hero__stat-value">1–3 дня</strong> доставка</li>
+          <li class="hero__stat"><strong class="hero__stat-value">4,8 из 5</strong> оценка покупателей</li>
+        </ul>
       </div>
+      <img
+        class="hero__image"
+        src="images/hero.webp"
+        srcset="images/hero-640.webp 640w, images/hero.webp 960w"
+        sizes="(min-width: 1024px) 520px, 100vw"
+        alt="Ноутбук, смартфон и объектив на деревянном столе"
+        width="960"
+        height="640"
+        fetchpriority="high"
+      >
     </section>
 
     <section class="section" id="advantages">
-      <h2 class="section__title">Преимущества проекта</h2>
+      <h2 class="section__title">Почему выбирают нас</h2>
+      <p class="section__subtitle">Покупать у нас просто: быстрая доставка, гарантия и честный возврат.</p>
 
-      <ul class="advantages-list">
-        <li>понятная HTML-структура;</li>
-        <li>семантические блоки страницы;</li>
-        <li>подключение внешнего CSS-файла;</li>
-        <li>подготовка к разработке многостраничного сайта.</li>
+      <ul class="features">
+        <li class="feature">
+          <span class="feature__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v9H3z"/><path d="M14 9h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></span>
+          <h3 class="feature__title">Доставка за 1–3 дня</h3>
+          <p class="feature__text">Курьер привезёт заказ домой или в офис, от 5000 руб. — бесплатно.</p>
+        </li>
+        <li class="feature">
+          <span class="feature__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <h3 class="feature__title">Гарантия 12 месяцев</h3>
+          <p class="feature__text">Если товар сломается, заменим его на новый или вернём деньги.</p>
+        </li>
+        <li class="feature">
+          <span class="feature__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></span>
+          <h3 class="feature__title">Возврат 14 дней</h3>
+          <p class="feature__text">Не подошёл товар — вернём деньги без лишних вопросов.</p>
+        </li>
+        <li class="feature">
+          <span class="feature__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg></span>
+          <h3 class="feature__title">Скидки по промокоду</h3>
+          <p class="feature__text">Промокод SHOP10 даёт скидку 10% на первый заказ.</p>
+        </li>
       </ul>
     </section>
 
     <section class="section" id="popular">
-      <h2 class="section__title">Популярные товары</h2>
+      <div class="section__head">
+        <div>
+          <h2 class="section__title">Популярные товары</h2>
+          <p class="section__subtitle">Чаще всего покупают аксессуары для ноутбука и технику для дома.</p>
+        </div>
+        <a class="section__link" href="catalog.html">Весь каталог <span aria-hidden="true">→</span></a>
+      </div>
 
       <div class="products-grid">
         <article class="product-card product-card--featured">
           <span class="product-card__badge">Хит</span>
+          <img
+            class="product-card__image"
+            src="images/laptop-sleeve.webp"
+            alt="Чехол для ноутбука"
+            width="600"
+            height="450"
+            loading="lazy"
+          >
           <p class="product-card__category">Аксессуары</p>
           <h3 class="product-card__title">Чехол для ноутбука 15,6"</h3>
           <p class="product-card__description">Мягкий чехол из неопрена с карманом для зарядки.</p>
@@ -104,6 +151,14 @@
 
         <article class="product-card product-card--new">
           <span class="product-card__badge">Новинка</span>
+          <img
+            class="product-card__image"
+            src="images/mouse.webp"
+            alt="Беспроводная мышь"
+            width="600"
+            height="450"
+            loading="lazy"
+          >
           <p class="product-card__category">Электроника</p>
           <h3 class="product-card__title">Беспроводная мышь Silent M2</h3>
           <p class="product-card__description">Тихие кнопки, работает до 12 месяцев от одной батарейки.</p>
@@ -118,6 +173,14 @@
 
         <article class="product-card product-card--discount">
           <span class="product-card__badge">Скидка</span>
+          <img
+            class="product-card__image"
+            src="images/speaker.webp"
+            alt="Bluetooth-колонка"
+            width="600"
+            height="450"
+            loading="lazy"
+          >
           <p class="product-card__category">Электроника</p>
           <h3 class="product-card__title">Bluetooth-колонка Mini Sound</h3>
           <p class="product-card__description">Компактная колонка с защитой от брызг и 10 часами работы.</p>
@@ -134,6 +197,14 @@
         </article>
 
         <article class="product-card">
+          <img
+            class="product-card__image"
+            src="images/lamp.webp"
+            alt="Настольная лампа"
+            width="600"
+            height="450"
+            loading="lazy"
+          >
           <p class="product-card__category">Дом</p>
           <h3 class="product-card__title">Настольная лампа Lumen</h3>
           <p class="product-card__description">Светодиодная лампа с тремя режимами яркости.</p>
@@ -148,6 +219,14 @@
 
         <article class="product-card product-card--sold-out">
           <span class="product-card__badge">Нет в наличии</span>
+          <img
+            class="product-card__image"
+            src="images/kettle.webp"
+            alt="Электрический чайник"
+            width="600"
+            height="450"
+            loading="lazy"
+          >
           <p class="product-card__category">Дом</p>
           <h3 class="product-card__title">Электрический чайник Steel 1,7 л</h3>
           <p class="product-card__description">Стальной корпус, автоотключение и защита от перегрева.</p>
@@ -162,6 +241,14 @@
 
         <article class="product-card product-card--new">
           <span class="product-card__badge">Новинка</span>
+          <img
+            class="product-card__image"
+            src="images/cable.webp"
+            alt="Кабель USB-C"
+            width="600"
+            height="450"
+            loading="lazy"
+          >
           <p class="product-card__category">Аксессуары</p>
           <h3 class="product-card__title">Кабель USB-C плетёный, 2 м</h3>
           <p class="product-card__description">Прочная оплётка и поддержка быстрой зарядки.</p>
@@ -178,6 +265,7 @@
 
     <section class="section" id="reviews">
       <h2 class="section__title">Отзывы покупателей</h2>
+      <p class="section__subtitle">Средняя оценка магазина — 4,8 из 5.</p>
 
       <div class="reviews-grid">
         <article class="review-card">
@@ -189,7 +277,8 @@
             <p>Заказала товар утром, а вечером со мной уже связался менеджер. Всё быстро и понятно.</p>
           </blockquote>
           <footer class="review-card__footer">
-            <span class="review-card__author">Анна</span>,
+            <span class="review-card__avatar" aria-hidden="true">А</span>
+            <span class="review-card__author">Анна</span>
             <time class="review-card__date" datetime="2026-09-12">12 сентября 2026</time>
           </footer>
         </article>
@@ -203,7 +292,8 @@
             <p>Удобный каталог и понятная карточка товара. Хотелось бы больше фотографий.</p>
           </blockquote>
           <footer class="review-card__footer">
-            <span class="review-card__author">Дмитрий</span>,
+            <span class="review-card__avatar" aria-hidden="true">Д</span>
+            <span class="review-card__author">Дмитрий</span>
             <time class="review-card__date" datetime="2026-09-28">28 сентября 2026</time>
           </footer>
         </article>
@@ -217,20 +307,25 @@
             <p>Купила товар со скидкой, доставили за два дня. Буду заказывать ещё.</p>
           </blockquote>
           <footer class="review-card__footer">
-            <span class="review-card__author">Мария</span>,
+            <span class="review-card__avatar" aria-hidden="true">М</span>
+            <span class="review-card__author">Мария</span>
             <time class="review-card__date" datetime="2026-10-05">5 октября 2026</time>
           </footer>
         </article>
       </div>
     </section>
 
-    <aside class="aside-info">
-      <h2>Информация для студентов</h2>
-      <p>
-        На следующих практических занятиях этот проект будет расширяться:
-        появятся адаптивная версия сайта, JavaScript-интерактивность
-        и подключение к backend.
-      </p>
+    <aside class="cta">
+      <div class="cta__content">
+        <h2 class="cta__title">Не нашли нужный товар?</h2>
+        <p class="cta__text">
+          Оставьте заявку — менеджер подберёт товар и свяжется с вами в течение рабочего дня.
+        </p>
+      </div>
+      <div class="cta__actions">
+        <a class="button button--primary" href="order.html">Оставить заявку</a>
+        <a class="button button--light" href="contacts.html">Контакты</a>
+      </div>
     </aside>
   </main>
 
