@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useProducts } from '../../hooks/useProducts.js';
 import { INITIAL_FILTERS, filterProducts, getCategories, sortProducts } from '../../utils/catalog.js';
 import { plural } from '../../utils/format.js';
+import CompareBar from '../compare/CompareBar.jsx';
 import CatalogControls from './CatalogControls.jsx';
 import ProductList from './ProductList.jsx';
 
@@ -35,7 +36,7 @@ export default function Catalog() {
       </div>
     );
   } else {
-    content = <ProductList products={visibleProducts} />;
+    content = <ProductList products={visibleProducts} withCompare />;
   }
 
   return (
@@ -59,6 +60,7 @@ export default function Catalog() {
             </p>
           )}
         </div>
+        <CompareBar products={products} />
         {content}
       </section>
     </>

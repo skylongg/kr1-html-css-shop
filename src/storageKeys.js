@@ -3,3 +3,4 @@ export const USER_KEY = 'shop-user';
 export const FAVORITES_KEY = 'shop-favorites';
 export const CART_KEY = 'shop-cart';
 export const ORDERS_KEY = 'shop-orders';
+export const COMPARE_KEY = 'shop-compare';
