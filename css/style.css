@@ -305,7 +305,7 @@ a:focus-visible {
 /*
   Site header block.
   On narrow screens the header scrolls away with the page,
-  from 1200px it becomes sticky (see responsive.css).
+  from 768px it becomes sticky (see responsive.css).
 */
 .site-header {
   position: relative;
@@ -354,8 +354,9 @@ a:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--color-on-dark);
   text-decoration: none;
 }
@@ -375,7 +376,7 @@ a:focus-visible {
 
 /*
   Menu button (burger). It is shown only with JavaScript
-  and only on narrow screens (hidden from 1200px in responsive.css).
+  and only on narrow screens (hidden from 768px in responsive.css).
 */
 .site-header__toggle {
   display: none;
@@ -948,23 +949,81 @@ a:focus-visible {
 .to-top {
   position: fixed;
   right: var(--space-md);
-  bottom: var(--space-md);
+  /* Above the round chat button */
+  bottom: 84px;
   z-index: 10;
-  /* On a phone: a round button with the arrow only, it covers less text */
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
-  padding: 0;
-  font-size: 20px;
-  border-radius: 50%;
+  width: 56px;
+  height: 56px;
+  color: var(--color-white);
+  background-color: var(--color-primary);
+  border: 3px solid var(--color-white);
+  border-radius: 14px;
   box-shadow: var(--shadow);
+  transition: opacity 0.2s, visibility 0.2s, transform 0.2s, background-color 0.2s;
 }
 
-/* The word "Наверх" is shown from 768px */
-.to-top__text {
-  display: none;
+.to-top:hover {
+  color: var(--color-white);
+  background-color: var(--color-primary-dark);
+}
+
+.to-top:focus-visible {
+  outline: 3px solid var(--color-brand);
+  outline-offset: 3px;
+}
+
+/* With JavaScript the button appears only after scrolling down (js/menu.js) */
+.js .to-top {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+}
+
+.js .to-top--visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+/* About the shop on the home page */
+.about {
+  display: grid;
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+.about__text {
+  max-width: 640px;
+  margin: 0 0 var(--space-md);
+  color: var(--color-muted);
+}
+
+.about__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md) var(--space-xl);
+  margin: var(--space-lg) 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-muted);
+}
+
+.about__value {
+  display: block;
+  font-size: 24px;
+  color: var(--color-primary);
+}
+
+.about__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
 }
 
 /*

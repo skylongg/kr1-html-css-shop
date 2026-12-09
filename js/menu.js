@@ -27,3 +27,23 @@ if (siteHeader && menuButton) {
     }
   });
 }
+
+// "Наверх": the button appears after scrolling down and scrolls smoothly to the top.
+const toTopButton = document.querySelector('.to-top');
+
+if (toTopButton) {
+  function updateToTop() {
+    toTopButton.classList.toggle('to-top--visible', window.scrollY > 400);
+  }
+
+  window.addEventListener('scroll', updateToTop, { passive: true });
+  updateToTop();
+
+  toTopButton.addEventListener('click', (event) => {
+    event.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // Focus goes to the logo, so keyboard users start from the top too
+    document.querySelector('.site-header__logo').focus({ preventScroll: true });
+  });
+}
