@@ -1,6 +1,7 @@
 import { HashRouter, NavLink, Route, Routes } from 'react-router-dom';
 import { useLocalStorage } from '../../hooks/useLocalStorage.js';
 import { USER_KEY } from '../../storageKeys.js';
+import FavoritesPage from './FavoritesPage.jsx';
 import LoginForm from './LoginForm.jsx';
 import NotFoundPage from './NotFoundPage.jsx';
 import ProfilePage from './ProfilePage.jsx';
@@ -8,6 +9,7 @@ import ProfilePage from './ProfilePage.jsx';
 // Sections of the cabinet: link text and address after #.
 const SECTIONS = [
   { path: '/', title: 'Профиль' },
+  { path: '/favorites', title: 'Избранное' },
 ];
 
 // Personal account on account.html.
@@ -41,6 +43,7 @@ export default function Account() {
         <div className="account__content">
           <Routes>
             <Route path="/" element={<ProfilePage user={user} onSave={setUser} />} />
+            <Route path="/favorites" element={<FavoritesPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </div>

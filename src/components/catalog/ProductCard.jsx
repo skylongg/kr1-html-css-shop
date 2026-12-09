@@ -1,4 +1,5 @@
 import { formatPrice } from '../../utils/format.js';
+import FavoriteButton from '../favorites/FavoriteButton.jsx';
 
 // Badge text and card modifier for each label from products.json.
 const LABELS = {
@@ -20,6 +21,9 @@ export default function ProductCard({ product }) {
 
   return (
     <article className={className}>
+      <div className="product-card__favorite">
+        <FavoriteButton productId={product.id} />
+      </div>
       {label && <span className="product-card__badge">{label.text}</span>}
       {!product.isAvailable && <span className="product-card__badge">Нет в наличии</span>}
 

@@ -204,6 +204,93 @@
   display: none;
 }
 
+/* ===============================
+   4. Избранное
+   =============================== */
+
+/* Heart in the top-left corner of the card (the badge is on the right) */
+.product-card__favorite {
+  position: absolute;
+  top: var(--space-sm);
+  left: var(--space-sm);
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+}
+
+/* Round heart button */
+.favorite-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  color: var(--color-muted);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+}
+
+.favorite-button:hover {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.favorite-button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* The product is in favorites: filled orange heart */
+.favorite-button--active {
+  color: var(--color-primary);
+}
+
+/* Button with text on the product page */
+.favorite-text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.favorite-text-button--active {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.favorite-text-button--active:hover {
+  color: var(--color-primary);
+}
+
+/* Cards without a picture (home page): the heart is in the row of buttons */
+.product-card__actions .product-card__favorite {
+  position: static;
+  margin-left: auto;
+}
+
+/* Place for the button before React renders it */
+.product-details__favorite {
+  min-width: 170px;
+  min-height: 44px;
+}
+
+/* Title and button above a list in the cabinet */
+.account__section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.account__section-head .account-card__title {
+  margin: 0;
+}
+
 @media (min-width: 1200px) {
   /* Wide screen: logo, menu and buttons in one row */
   .header-actions {
