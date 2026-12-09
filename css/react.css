@@ -1,0 +1,70 @@
+/*
+  Стили React-компонентов (папка src/components).
+  Используются те же переменные и БЭМ-подход, что и в style.css.
+*/
+
+/* ===============================
+   1. Каталог
+   =============================== */
+
+/* Space for the catalog before React renders it: the footer does not jump */
+#catalog-root {
+  min-height: 100vh;
+}
+
+.catalog-filters__title {
+  margin-top: 0;
+}
+
+/* Price "from" and "to" side by side */
+.filters-form__range {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+}
+
+.filters-form__range .filters-form__input {
+  margin-top: var(--space-xs);
+}
+
+/* Title and the number of found products in one row */
+.catalog-products__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.catalog-products__title {
+  margin: 0;
+}
+
+.catalog-products__count {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+/* Loading, error and empty list messages */
+.catalog-message {
+  padding: var(--space-lg);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+}
+
+.catalog-message p {
+  margin-top: 0;
+}
+
+.catalog-message--error {
+  border-color: var(--color-danger);
+  background-color: var(--color-danger-bg);
+}
+
+.product-card__rating {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-muted);
+}
