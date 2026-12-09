@@ -102,7 +102,7 @@
 
   /* Размеры */
   --container-width: 1200px;
-  --header-height: 72px;
+  --header-height: 74px;
 
   /* Shadow */
   --shadow: 0 4px 12px rgba(10, 26, 52, 0.08), 0 12px 32px rgba(10, 26, 52, 0.08);
@@ -150,11 +150,20 @@ h3 {
 }
 
 /*
+  Images never get wider than their container.
+*/
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/*
   Задаём внутренние отступы для основной области страницы.
   Это делает содержимое визуально отделённым от краёв окна браузера.
+  Mobile First: small padding here, bigger one in responsive.css.
 */
 main {
-  padding: var(--space-lg);
+  padding: var(--space-md);
 }
 
 /* ===============================
@@ -294,11 +303,11 @@ a:focus-visible {
 
 /*
   Site header block.
-  sticky + top: 0 keeps the header with the menu at the top while scrolling.
+  On narrow screens the header scrolls away with the page,
+  from 1200px it becomes sticky (see responsive.css).
 */
 .site-header {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 20;
   color: var(--color-on-dark);
   background-color: var(--color-navy);
@@ -318,7 +327,7 @@ a:focus-visible {
   /* Same content width as the sections below: padding is added on top */
   max-width: calc(var(--container-width) + 2 * var(--space-lg));
   margin: 0 auto;
-  padding: var(--space-md) var(--space-lg);
+  padding: 12px var(--space-md);
   /* Flexbox: logo on the left, menu on the right */
   display: flex;
   flex-wrap: wrap;
@@ -347,15 +356,14 @@ a:focus-visible {
 }
 
 /*
-  Flexbox: menu items in a centered row that wraps when needed.
+  Flexbox: menu items in a row that wraps when needed.
   Default list margins and markers are removed.
 */
 .site-nav__list {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   align-items: center;
-  gap: var(--space-md);
+  gap: var(--space-xs);
   padding: 0;
   margin: 0;
   list-style: none;
@@ -367,7 +375,7 @@ a:focus-visible {
 */
 .site-nav__link {
   display: inline-block;
-  padding: var(--space-sm) 12px;
+  padding: 6px 10px;
   font-weight: 600;
   color: var(--color-on-dark-muted);
   text-decoration: none;
@@ -432,7 +440,7 @@ a:focus-visible {
 .hero {
   max-width: var(--container-width);
   margin: 0 auto var(--space-xl);
-  padding: 48px var(--space-xl);
+  padding: var(--space-xl) var(--space-lg);
   color: var(--color-on-dark);
   background-color: var(--color-navy);
   border-radius: var(--radius-lg);
@@ -440,7 +448,8 @@ a:focus-visible {
 
 .hero h1 {
   margin-top: 0;
-  font-size: 40px;
+  /* From 28px on a phone up to 40px on a wide screen */
+  font-size: clamp(28px, 6vw, 40px);
 }
 
 .hero p {
@@ -475,11 +484,11 @@ a:focus-visible {
   margin-top: 0;
 }
 
-/* CSS Grid: three equal columns of product cards */
+/* CSS Grid: one column on a phone, more columns in responsive.css */
 .products-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-lg);
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
 }
 
 /*
@@ -488,6 +497,8 @@ a:focus-visible {
 .product-card {
   /* Positioning context for the badge */
   position: relative;
+  /* A grid item can shrink below its content width */
+  min-width: 0;
   /* Flexbox: card content goes top to bottom */
   display: flex;
   flex-direction: column;
@@ -558,11 +569,13 @@ a:focus-visible {
   color: var(--color-muted);
 }
 
-/* Product preview image */
+/* Product preview image: always 4:3, cropped if needed */
 .product-card__image {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
   border-radius: var(--radius-sm);
 }
 
@@ -602,9 +615,10 @@ a:focus-visible {
   color: var(--color-danger);
 }
 
-/* Old price */
+/* Old price, never broken into two lines */
 .product-card__old-price {
   margin-left: var(--space-xs);
+  white-space: nowrap;
   font-weight: 400;
   color: var(--color-muted);
 }
@@ -641,26 +655,26 @@ a:focus-visible {
 }
 
 /*
-  Catalog page layout: filters on the left, products on the right.
-  CSS Grid with named areas.
+  Catalog page layout. CSS Grid with named areas.
+  On a phone the filters go above the products,
+  from 1024px they move to the left (see responsive.css).
 */
 .catalog-layout {
   max-width: var(--container-width);
   margin: 0 auto var(--space-xl);
   display: grid;
-  grid-template-columns: 260px 1fr;
-  grid-template-areas: "filters products";
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "filters"
+    "products";
   gap: var(--space-lg);
 }
 
 /*
-  Sticky filters stay on screen while scrolling.
-  align-self: start keeps the block from stretching to full height.
+  Filters block. align-self: start keeps it from stretching to full height.
 */
 .catalog-filters {
   grid-area: filters;
-  position: sticky;
-  top: calc(var(--header-height) + var(--space-md));
   align-self: start;
   padding: var(--space-md);
   border: 1px solid var(--color-border);
@@ -728,11 +742,11 @@ a:focus-visible {
   background-color: var(--color-surface);
 }
 
-/* Reviews: three columns */
+/* Reviews: one column on a phone */
 .reviews-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-lg);
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
 }
 
 .review-card {
@@ -826,14 +840,14 @@ a:focus-visible {
   margin: 0 0 var(--space-sm);
 }
 
-/* Product page: image on the left, info on the right */
+/* Product page: image above the info on a phone */
 .product-details {
   max-width: var(--container-width);
   margin: 0 auto var(--space-xl);
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
-  gap: var(--space-xl);
+  gap: var(--space-lg);
 }
 
 .product-details__image {
@@ -884,10 +898,19 @@ a:focus-visible {
   gap: var(--space-md);
 }
 
+/*
+  The table is inside a wrapper: if it does not fit,
+  only the wrapper scrolls sideways, not the whole page.
+*/
+.table-wrapper {
+  max-width: 640px;
+  overflow-x: auto;
+}
+
 /* Specifications table */
 .product-table {
   width: 100%;
-  max-width: 640px;
+  min-width: 320px;
   border-collapse: collapse;
 }
 
@@ -925,12 +948,12 @@ a:focus-visible {
   background-color: var(--color-surface-accent);
 }
 
-/* Order page: form on the left, steps on the right */
+/* Order page: steps below the form on a phone */
 .order-layout {
   max-width: var(--container-width);
   margin: 0 auto var(--space-xl);
   display: grid;
-  grid-template-columns: 2fr 1fr;
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
   gap: var(--space-lg);
 }
@@ -984,6 +1007,9 @@ a:focus-visible {
 */
 .order-dialog {
   width: min(100% - 32px, 560px);
+  /* A long form scrolls inside the dialog */
+  max-height: calc(100vh - 32px);
+  overflow: auto;
   padding: 0;
   border: none;
   border-radius: var(--radius-lg);
@@ -1007,7 +1033,7 @@ a:focus-visible {
 */
 .order-dialog__inner {
   position: relative;
-  padding: var(--space-lg);
+  padding: var(--space-md);
 }
 
 /* Close button (cross) in the top-right corner */
@@ -1143,6 +1169,12 @@ a:focus-visible {
   gap: var(--space-sm);
 }
 
+/* The field takes the free space and can get narrow */
+.promo__input {
+  flex: 1;
+  min-width: 0;
+}
+
 .promo__message {
   margin: var(--space-xs) 0 0;
 }
@@ -1181,7 +1213,7 @@ a:focus-visible {
 
 /* Form on order.html gets a frame */
 .order-form--card {
-  padding: var(--space-lg);
+  padding: var(--space-md);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background-color: var(--color-bg);
@@ -1218,6 +1250,8 @@ a:focus-visible {
 .order-form__select,
 .order-form__textarea {
   width: 100%;
+  /* 44px is easy to tap with a finger */
+  min-height: 44px;
   padding: 10px 12px;
   border: 1px solid var(--color-field-border);
   border-radius: var(--radius-sm);
@@ -1304,7 +1338,8 @@ a:focus-visible {
 */
 .order-form__actions {
   display: flex;
-  gap: var(--space-md);
+  flex-wrap: wrap;
+  gap: var(--space-sm);
   margin-top: var(--space-lg);
 }
 
