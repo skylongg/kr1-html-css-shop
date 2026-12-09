@@ -15,9 +15,32 @@
    =============================== */
 
 @media (min-width: 640px) {
-  /* Two columns of cards */
+  /* Cards are wider: usual padding, text and buttons in a row */
   .products-grid {
+    gap: var(--space-md);
+  }
+
+  .product-card {
+    gap: var(--space-sm);
+    padding: var(--space-md);
+    font-size: 16px;
+  }
+
+  .product-card__title,
+  .product-card__price {
+    font-size: 18px;
+  }
+
+  .product-card__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  .site-footer__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-xl);
+    font-size: 16px;
   }
 
   /* Filter groups in one row above the products */
@@ -132,14 +155,6 @@
     padding-right: var(--space-lg);
     padding-bottom: 88px;
     padding-left: var(--space-lg);
-  }
-
-  .site-footer__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .site-footer__about {
-    grid-column: 1 / -1;
   }
 
   .site-footer__bottom {
