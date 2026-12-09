@@ -5,18 +5,18 @@
   <!-- The "js" class is added before the page is drawn, so the menu does not jump -->
   <script>document.documentElement.classList.add('js');</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Личный кабинет покупателя интернет-магазина ShopProject.">
+  <meta name="description" content="Личный кабинет покупателя интернет-магазина Кнопкин.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="ShopProject — электроника и товары для дома">
+  <meta property="og:title" content="Кнопкин — электроника и товары для дома">
   <meta property="og:description" content="Электроника, аксессуары и товары для дома с доставкой по Москве за 1–3 дня.">
   <meta property="og:image" content="https://skylongg.github.io/kr1-html-css-shop/images/preview.jpg">
-  <title>Личный кабинет — ShopProject</title>
+  <title>Личный кабинет — Кнопкин</title>
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=7">
-  <link rel="stylesheet" href="css/react.css?v=8">
-  <link rel="stylesheet" href="css/responsive.css?v=7">
-  <script src="js/menu.js?v=7" defer></script>
-  <script src="js/react/app.js?v=8" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=9">
+  <link rel="stylesheet" href="css/react.css?v=9">
+  <link rel="stylesheet" href="css/responsive.css?v=9">
+  <script src="js/menu.js?v=9" defer></script>
+  <script src="js/react/app.js?v=9" defer></script>
 </head>
 <body>
 
@@ -24,7 +24,7 @@
     <div class="site-header__inner">
       <a class="site-header__logo" href="index.html">
         <img class="site-header__logo-mark" src="images/logo.svg" alt="" width="36" height="36">
-        <span>Shop<span class="site-header__logo-accent">Project</span></span>
+        <span>Кноп<span class="site-header__logo-accent">кин</span></span>
       </a>
 
       <!-- React: account, favorites and cart buttons (src/components/header) -->
@@ -43,19 +43,10 @@
             <a class="site-nav__link" href="catalog.html">Каталог</a>
           </li>
           <li class="site-nav__item">
-            <a class="site-nav__link" href="order.html">Заказ</a>
+            <a class="site-nav__link" href="index.html#about">О магазине</a>
           </li>
           <li class="site-nav__item">
             <a class="site-nav__link" href="contacts.html">Контакты</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="index.html#advantages">Преимущества</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="index.html#popular">Популярные товары</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="index.html#contacts">Обратная связь</a>
           </li>
         </ul>
       </nav>
@@ -86,7 +77,7 @@
         <div class="site-footer__about">
           <a class="site-footer__logo" href="index.html">
             <img class="site-footer__logo-mark" src="images/logo.svg" alt="" width="36" height="36">
-            <span>Shop<span class="site-footer__logo-accent">Project</span></span>
+            <span>Кноп<span class="site-footer__logo-accent">кин</span></span>
           </a>
           <p class="site-footer__text">
             Интернет-магазин электроники, аксессуаров и товаров для дома.
@@ -97,14 +88,11 @@
         <nav aria-label="Разделы сайта">
           <h2 class="site-footer__title">Разделы</h2>
           <ul class="site-footer__list">
-            <li class="site-footer__item"><a class="site-footer__link" href="index.html">Главная</a></li>
             <li class="site-footer__item"><a class="site-footer__link" href="catalog.html">Каталог</a></li>
-            <li class="site-footer__item"><a class="site-footer__link" href="index.html#popular">Популярные товары</a></li>
-            <li class="site-footer__item"><a class="site-footer__link" href="index.html#reviews">Отзывы покупателей</a></li>
-            <li class="site-footer__item"><a class="site-footer__link" href="order.html">Оформить заявку</a></li>
-            <li class="site-footer__item"><a class="site-footer__link" href="contacts.html">Контакты</a></li>
+            <li class="site-footer__item"><a class="site-footer__link" href="catalog.html?favorites=1">Избранное</a></li>
+            <li class="site-footer__item"><a class="site-footer__link" href="index.html#about">О магазине</a></li>
             <li class="site-footer__item"><a class="site-footer__link" href="contacts.html#faq">Частые вопросы</a></li>
-            <li class="site-footer__item"><a class="site-footer__link" href="contacts.html#feedback">Обратная связь</a></li>
+            <li class="site-footer__item"><a class="site-footer__link" href="contacts.html">Контакты</a></li>
           </ul>
         </nav>
 
@@ -112,20 +100,22 @@
           <h2 class="site-footer__title">Контакты</h2>
           <ul class="site-footer__list">
             <li class="site-footer__item site-footer__item--contact"><svg class="site-footer__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>г. Москва, Новослободская ул., 23</li>
-            <li class="site-footer__item site-footer__item--contact"><svg class="site-footer__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><a class="site-footer__link" href="tel:+79000000000">+7 (900) 000-00-00</a></li>
+            <li class="site-footer__item site-footer__item--contact"><svg class="site-footer__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><a class="site-footer__link" href="tel:+74952413780">+7 (495) 241-37-80</a></li>
             <li class="site-footer__item site-footer__item--contact"><svg class="site-footer__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Пн–Пт 9:00–18:00</li>
-            <li class="site-footer__item site-footer__item--contact"><svg class="site-footer__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a class="site-footer__link" href="mailto:info@example.com">info@example.com</a></li>
+            <li class="site-footer__item site-footer__item--contact"><svg class="site-footer__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a class="site-footer__link" href="mailto:info@knopkin.ru">info@knopkin.ru</a></li>
           </ul>
         </div>
       </div>
 
       <div class="site-footer__bottom">
-        <p>&copy; 2026 ShopProject. Все права защищены.</p>
+        <p>&copy; 2026 Кнопкин. Все права защищены.</p>
       </div>
     </div>
   </footer>
 
-  <a class="button button--primary to-top" href="#top" aria-label="Наверх"><span aria-hidden="true">↑</span> <span class="to-top__text">Наверх</span></a>
+  <a class="to-top" href="#top" aria-label="Наверх">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14"/><path d="M12 20V9"/><path d="M7 14l5-5 5 5"/></svg>
+  </a>
 
   <!-- React: cart panel, support chat and quick view (src/components) -->
   <div id="cart-root"></div>

@@ -7,7 +7,7 @@
   640px  — большой телефон и маленький планшет;
   768px  — планшет;
   1024px — небольшой desktop;
-  1200px — широкий desktop.
+  меню в строку — с 768px.
 */
 
 /* ===============================
@@ -126,21 +126,6 @@
     height: 420px;
   }
 
-  /* "Наверх" button with the word */
-  .to-top {
-    right: var(--space-xl);
-    bottom: var(--space-xl);
-    gap: 6px;
-    width: auto;
-    height: auto;
-    padding: 10px 20px;
-    font-size: 16px;
-    border-radius: 20px;
-  }
-
-  .to-top__text {
-    display: inline;
-  }
 
   /* Footer: about block on top, sections and contacts in two columns */
   .site-footer {
@@ -168,6 +153,12 @@
    =============================== */
 
 @media (min-width: 1024px) {
+  /* About: text on the left, photo on the right */
+  .about {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 48px;
+  }
+
   /* Hero: text on the left, photo on the right */
   .hero {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
@@ -219,10 +210,10 @@
 }
 
 /* ===============================
-   1200px: широкий desktop
+   768px: меню в строку
    =============================== */
 
-@media (min-width: 1200px) {
+@media (min-width: 768px) {
   /*
     Logo and menu fit in one row, so the header
     stays at the top while scrolling.
