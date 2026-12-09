@@ -68,3 +68,146 @@
   font-size: 14px;
   color: var(--color-muted);
 }
+
+/* ===============================
+   2. Кнопки в шапке
+   =============================== */
+
+/*
+  On a phone the buttons are in the first row next to the logo.
+  min-width and min-height keep the place before React renders them,
+  so the header does not jump.
+*/
+.header-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-xs);
+  min-width: 122px;
+  min-height: 40px;
+  margin-left: auto;
+}
+
+/* Round icon button */
+.header-actions__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 40px;
+  padding: 0;
+  color: var(--color-on-dark-muted);
+  background-color: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.header-actions__link:hover {
+  color: var(--color-on-dark);
+  background-color: var(--color-navy-light);
+}
+
+.header-actions__link:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+/* Number of products on the icon */
+.header-actions__count {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+  color: var(--color-white);
+  background-color: var(--color-primary);
+  border-radius: 999px;
+}
+
+/* ===============================
+   3. Личный кабинет
+   =============================== */
+
+#account-root {
+  min-height: 60vh;
+}
+
+/* Greeting and the "Выйти" button */
+.account__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.account__greeting {
+  margin: 0;
+  font-size: 18px;
+}
+
+/* Section links as tabs */
+.account__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-lg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.account__link {
+  padding: var(--space-sm) var(--space-md);
+  font-weight: 600;
+  color: var(--color-muted);
+  text-decoration: none;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}
+
+.account__link:hover {
+  color: var(--color-text);
+  background-color: var(--color-surface-accent);
+}
+
+/* NavLink adds aria-current="page" to the link of the open section */
+.account__link[aria-current="page"] {
+  color: var(--color-text);
+  box-shadow: inset 0 -3px 0 var(--color-primary);
+}
+
+/* Card with a form or a list */
+.account-card {
+  max-width: 640px;
+  padding: var(--space-lg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+}
+
+.account-card__title {
+  margin-top: 0;
+}
+
+.account-card__message {
+  margin: var(--space-md) 0 0;
+  font-weight: 600;
+  color: var(--color-success);
+}
+
+.account-card__message:empty {
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  /* Wide screen: logo, menu and buttons in one row */
+  .header-actions {
+    order: 1;
+    margin-left: 0;
+  }
+}
