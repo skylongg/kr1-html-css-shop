@@ -229,8 +229,9 @@
   height: 40px;
 }
 
-/* Round heart button */
-.favorite-button {
+/* Round heart button (the eye button of the quick view looks the same) */
+.favorite-button,
+.quick-view-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -245,12 +246,14 @@
   cursor: pointer;
 }
 
-.favorite-button:hover {
+.favorite-button:hover,
+.quick-view-button:hover {
   color: var(--color-primary);
   border-color: var(--color-primary);
 }
 
-.favorite-button:focus-visible {
+.favorite-button:focus-visible,
+.quick-view-button:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
@@ -1040,6 +1043,94 @@
   margin-top: var(--space-md);
 }
 
+/* ===============================
+   10. Быстрый просмотр
+   =============================== */
+
+/* Eye button under the heart */
+.product-card__quick {
+  position: absolute;
+  top: calc(var(--space-sm) + 48px);
+  left: var(--space-sm);
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+}
+
+/* Quick view window: the picture above the information on a phone */
+.quick-view {
+  width: min(100% - 32px, 880px);
+}
+
+/* Room for the close button above the picture */
+.quick-view .order-dialog__inner {
+  padding-top: 52px;
+}
+
+.quick-view__body {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.quick-view__image {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-accent);
+}
+
+.quick-view__title {
+  margin: var(--space-xs) 0;
+}
+
+.quick-view__description {
+  margin: var(--space-sm) 0 var(--space-md);
+}
+
+/* Facts: name on the left, value on the right */
+.quick-view__facts {
+  display: grid;
+  gap: var(--space-xs);
+  margin: 0 0 var(--space-md);
+}
+
+.quick-view__facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-bottom: var(--space-xs);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.quick-view__facts dt {
+  color: var(--color-muted);
+}
+
+.quick-view__facts dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.quick-view__stock {
+  color: var(--color-success);
+}
+
+.quick-view__stock--none {
+  color: var(--color-danger);
+}
+
+.quick-view__price {
+  margin: 0 0 var(--space-md);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.quick-view__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
 @media (min-width: 360px) {
   .header-actions {
     min-width: 90px;
@@ -1058,6 +1149,14 @@
 
   .header-actions__link {
     width: 38px;
+  }
+}
+
+@media (min-width: 768px) {
+  /* Quick view: picture on the left, information on the right */
+  .quick-view__body {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
   }
 }
 

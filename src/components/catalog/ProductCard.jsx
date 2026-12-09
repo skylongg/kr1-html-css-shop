@@ -2,6 +2,7 @@ import { formatPrice } from '../../utils/format.js';
 import AddToCartButton from '../cart/AddToCartButton.jsx';
 import CompareButton from '../compare/CompareButton.jsx';
 import FavoriteButton from '../favorites/FavoriteButton.jsx';
+import QuickViewButton from './QuickViewButton.jsx';
 
 // Badge text and card modifier for each label from products.json.
 const LABELS = {
@@ -26,6 +27,9 @@ export default function ProductCard({ product, withCompare }) {
     <article className={className}>
       <div className="product-card__favorite">
         <FavoriteButton productId={product.id} />
+      </div>
+      <div className="product-card__quick">
+        <QuickViewButton productId={product.id} />
       </div>
       {label && <span className="product-card__badge">{label.text}</span>}
       {!product.isAvailable && <span className="product-card__badge">Нет в наличии</span>}
