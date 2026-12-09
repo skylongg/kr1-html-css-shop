@@ -120,6 +120,12 @@
     padding: var(--space-lg);
   }
 
+  /* Bigger map on a tablet and desktop */
+  .map__placeholder,
+  .map__frame {
+    height: 420px;
+  }
+
   /* "Наверх" button with the word */
   .to-top {
     right: var(--space-xl);
