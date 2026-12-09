@@ -32,18 +32,34 @@ function formatNumber(value) {
   return value.toLocaleString('ru-RU');
 }
 
-// Sample backend on Go (backend/main.go): the server prints every request
-// to its console. Start it with "cd backend && go run ." and open
-// http://localhost:8080. On GitHub Pages there is no server, so the error is ignored.
-function sendToBackend(path, data) {
-  fetch('/api/' + path, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(data)
-  })
-    .then((response) => response.json())
-    .then((answer) => console.log('Сервер:', answer.message))
-    .catch(() => console.log('Сервер не запущен, запрос /api/' + path + ' не отправлен'));
+// Sample backend on Go (backend/handlers.go). It is not a real server:
+// on a click the browser console shows which Go function the backend
+// would call, its code and the result.
+let goSource = null;
+
+// Code of one Go function (with its comment) from backend/handlers.go.
+function getGoFunction(name) {
+  if (!goSource) {
+    goSource = fetch('backend/handlers.go').then((response) => response.text());
+  }
+
+  return goSource.then((text) => {
+    const start = text.indexOf('// ' + name + ' ');
+    const end = text.indexOf('\n}\n', start);
+    return text.slice(start, end + 2);
+  });
+}
+
+// Prints the Go function and its result to the browser console.
+function logBackend(request, name, result) {
+  getGoFunction(name)
+    .catch(() => 'Код функции — в файле backend/handlers.go')
+    .then((code) => {
+      console.group('Go backend: ' + request + ' → ' + name + '()');
+      console.log(code);
+      console.log('Результат:', result);
+      console.groupEnd();
+    });
 }
 
 // The dialog exists only on index.html.
@@ -124,7 +140,7 @@ if (orderDialog) {
       // Открываем модальное окно.
       orderDialog.showModal();
 
-      sendToBackend('click', { button: 'Заказать', product: productName });
+      logBackend('POST /api/click', 'HandleClick', 'Открыта форма заказа: ' + productName);
     });
   });
 
@@ -175,7 +191,7 @@ if (orderDialog) {
     updateTotal();
 
     if (code) {
-      sendToBackend('promo', { code: code });
+      logBackend('POST /api/promo', 'CheckPromo', discountPercent);
     }
   }
 
@@ -280,12 +296,9 @@ if (orderForm) {
     }
 
     // The order goes to the backend before the form is cleared.
-    sendToBackend('order', {
-      name: orderForm.elements.name.value,
-      email: orderForm.elements.email.value,
-      product: getOrderProduct(),
-      quantity: orderForm.elements.quantity ? Number(orderForm.elements.quantity.value) : 1
-    });
+    const quantity = orderForm.elements.quantity ? Number(orderForm.elements.quantity.value) : 1;
+    logBackend('POST /api/order', 'HandleOrder',
+      'Заявка принята: ' + orderForm.elements.name.value + ', «' + getOrderProduct() + '» × ' + quantity);
 
     // Очищаем форму.
     orderForm.reset();

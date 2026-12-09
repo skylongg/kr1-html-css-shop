@@ -1,3 +1,3 @@
-module shop-backend
+module shop/backend
 
 go 1.22
