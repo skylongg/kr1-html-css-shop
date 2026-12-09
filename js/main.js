@@ -28,7 +28,7 @@ function hideError(field) {
 }
 
 // Number with spaces: 12500 -> "12 500".
-function formatPrice(value) {
+function formatNumber(value) {
   return value.toLocaleString('ru-RU');
 }
 
@@ -81,10 +81,10 @@ if (orderDialog) {
     const discount = Math.round(goods * discountPercent / 100);
     const sum = goods + delivery - discount;
 
-    totalGoods.textContent = formatPrice(goods);
-    totalDelivery.textContent = formatPrice(delivery);
-    totalDiscount.textContent = formatPrice(discount);
-    totalSum.textContent = formatPrice(sum);
+    totalGoods.textContent = formatNumber(goods);
+    totalDelivery.textContent = formatNumber(delivery);
+    totalDiscount.textContent = formatNumber(discount);
+    totalSum.textContent = formatNumber(sum);
 
     // "−" is disabled at 1 item, "+" is disabled at 10 items.
     quantityButtons[0].disabled = quantity <= Number(quantityInput.min);
@@ -103,7 +103,7 @@ if (orderDialog) {
       // Записываем название товара в скрытое поле формы и в окно.
       selectedProductInput.value = productName;
       dialogProduct.textContent = productName;
-      dialogPrice.textContent = formatPrice(productPrice);
+      dialogPrice.textContent = formatNumber(productPrice);
 
       updateTotal();
 
@@ -208,7 +208,7 @@ if (orderDialog) {
 
       document.getElementById('success-text').textContent =
         orderForm.elements.name.value + ', ваш заказ «' + selectedProductInput.value + '» × ' +
-        quantityInput.value + ' на сумму ' + formatPrice(sum) + ' руб. принят. ' +
+        quantityInput.value + ' на сумму ' + formatNumber(sum) + ' руб. принят. ' +
         'Менеджер свяжется с вами в течение рабочего дня.';
     }
   });
@@ -261,3 +261,93 @@ if (orderForm) {
     }
   });
 }
+
+// ===============================
+// Practice 15: JavaScript basics
+// The product object comes from js/data.js.
+// ===============================
+
+console.log('Файл main.js подключён');
+console.table(product);
+
+// Data types of the product properties.
+console.log('title:', typeof product.title); // string
+console.log('price:', typeof product.price); // number
+console.log('isAvailable:', typeof product.isAvailable); // boolean
+console.log('product:', typeof product); // object
+
+// Price with spaces and currency: 2500 -> "2 500 руб."
+function formatPrice(price) {
+  return formatNumber(price) + ' руб.';
+}
+
+// Discount in rubles.
+function calculateDiscount(price, discountPercent) {
+  return price * discountPercent / 100;
+}
+
+// Price after the discount.
+function calculateFinalPrice(price, discountPercent) {
+  return price - calculateDiscount(price, discountPercent);
+}
+
+// Status text for the product card.
+function getProductStatus(item) {
+  if (!item.isAvailable) {
+    return 'Нет в наличии';
+  }
+
+  if (item.discountPercent > 0) {
+    return 'В наличии, скидка ' + item.discountPercent + '%';
+  }
+
+  return 'В наличии';
+}
+
+// Short description in one line.
+function createProductSummary(item) {
+  const finalPrice = calculateFinalPrice(item.price, item.discountPercent);
+  const status = getProductStatus(item);
+
+  return item.title + ', ' + formatPrice(finalPrice) + ' Статус: ' + status + '.';
+}
+
+// Results of the functions.
+console.log('Цена:', formatPrice(product.price));
+console.log('Скидка:', formatPrice(calculateDiscount(product.price, product.discountPercent)));
+console.log('Цена со скидкой:', formatPrice(calculateFinalPrice(product.price, product.discountPercent)));
+console.log('Статус:', getProductStatus(product));
+console.log(createProductSummary(product));
+
+// Arithmetic operators: + - * / %
+const count = 2;
+const deliveryPrice = 300;
+const finalPrice = calculateFinalPrice(product.price, product.discountPercent);
+const goodsSum = finalPrice * count; // *
+const orderSum = goodsSum + deliveryPrice; // +
+const saving = product.price - finalPrice; // -
+const monthlyPayment = orderSum / 4; // /
+const remainder = count % 2; // %
+
+console.log('Товары, 2 шт.:', formatPrice(goodsSum));
+console.log('Заказ с доставкой:', formatPrice(orderSum));
+console.log('Экономия на одной колонке:', formatPrice(saving));
+console.log('Платёж в рассрочку на 4 месяца:', formatPrice(monthlyPayment));
+console.log('Остаток от деления 2 % 2:', remainder);
+
+// Comparison operators: > < >= <= === !==
+console.log('Дороже 2000 руб.?', product.price > 2000);
+console.log('Товары дешевле 5000 руб.?', goodsSum < 5000);
+console.log('Рейтинг не ниже 4.5?', product.rating >= 4.5);
+console.log('Не больше 10 штук?', count <= 10);
+console.log('Чётное количество?', remainder === 0);
+console.log('Есть скидка?', product.discountPercent !== 0);
+
+// Logical operators: && || !
+const canOrder = product.isAvailable && count <= 10;
+const hasBenefit = product.discountPercent > 0 || goodsSum >= 5000;
+const isOldModel = !product.isNew;
+
+console.log('Можно заказать?', canOrder);
+console.log('Есть скидка или бесплатная доставка?', hasBenefit);
+console.log('Не новинка?', isOldModel);
