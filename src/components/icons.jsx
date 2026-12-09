@@ -34,3 +34,13 @@ export function HeartIcon({ filled }) {
     </Icon>
   );
 }
+
+export function CartIcon() {
+  return (
+    <Icon>
+      <path d="M3 4h2l2.4 11h11.2L21 7H6.2" />
+      <circle cx="9" cy="19.5" r="1.5" />
+      <circle cx="17" cy="19.5" r="1.5" />
+    </Icon>
+  );
+}
