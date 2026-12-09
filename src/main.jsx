@@ -6,6 +6,8 @@ import CartDrawer from './components/cart/CartDrawer.jsx';
 import CartNotice from './components/cart/CartNotice.jsx';
 import ChatWidget from './components/chat/ChatWidget.jsx';
 import Catalog from './components/catalog/Catalog.jsx';
+import QuickView from './components/catalog/QuickView.jsx';
+import QuickViewButton from './components/catalog/QuickViewButton.jsx';
 import FavoriteButton from './components/favorites/FavoriteButton.jsx';
 import HeaderActions from './components/header/HeaderActions.jsx';
 import ProductQuiz from './components/quiz/ProductQuiz.jsx';
@@ -41,6 +43,7 @@ mount('#cart-root', (
 mount('#chat-root', <ChatWidget />);
 mount('#reviews-root', <Reviews />);
 mount('#quiz-root', <ProductQuiz />);
+mount('#quick-view-root', <QuickView />);
 
 // Hearts on the static product cards: <div data-favorite="3"></div>.
 mountAll('[data-favorite]', (container) => (
@@ -50,4 +53,9 @@ mountAll('[data-favorite]', (container) => (
 // "В корзину" on the product page: <div data-add-to-cart="1"></div>.
 mountAll('[data-add-to-cart]', (container) => (
   <AddToCartButton productId={Number(container.dataset.addToCart)} />
+));
+
+// Quick view on the static cards: <div data-quick-view="3"></div>.
+mountAll('[data-quick-view]', (container) => (
+  <QuickViewButton productId={Number(container.dataset.quickView)} />
 ));
