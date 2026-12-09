@@ -32,6 +32,20 @@ function formatNumber(value) {
   return value.toLocaleString('ru-RU');
 }
 
+// Sample backend on Go (backend/main.go): the server prints every request
+// to its console. Start it with "cd backend && go run ." and open
+// http://localhost:8080. On GitHub Pages there is no server, so the error is ignored.
+function sendToBackend(path, data) {
+  fetch('/api/' + path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  })
+    .then((response) => response.json())
+    .then((answer) => console.log('Сервер:', answer.message))
+    .catch(() => console.log('Сервер не запущен, запрос /api/' + path + ' не отправлен'));
+}
+
 // The dialog exists only on index.html.
 if (orderDialog) {
   // Delivery and promo code settings.
@@ -109,6 +123,8 @@ if (orderDialog) {
 
       // Открываем модальное окно.
       orderDialog.showModal();
+
+      sendToBackend('click', { button: 'Заказать', product: productName });
     });
   });
 
@@ -157,6 +173,10 @@ if (orderDialog) {
     }
 
     updateTotal();
+
+    if (code) {
+      sendToBackend('promo', { code: code });
+    }
   }
 
   promoButton.addEventListener('click', applyPromo);
@@ -214,6 +234,17 @@ if (orderDialog) {
   });
 }
 
+// Product of the order: hidden field in the dialog or the select on order.html.
+function getOrderProduct() {
+  const select = orderForm.elements.product;
+
+  if (select) {
+    return select.selectedOptions[0].text;
+  }
+
+  return orderForm.elements['selected-product'].value;
+}
+
 // The form is on index.html (in the dialog) and on order.html.
 if (orderForm) {
   // Hide the error as soon as the field is filled correctly.
@@ -247,6 +278,14 @@ if (orderForm) {
       invalidFields[0].focus();
       return;
     }
+
+    // The order goes to the backend before the form is cleared.
+    sendToBackend('order', {
+      name: orderForm.elements.name.value,
+      email: orderForm.elements.email.value,
+      product: getOrderProduct(),
+      quantity: orderForm.elements.quantity ? Number(orderForm.elements.quantity.value) : 1
+    });
 
     // Очищаем форму.
     orderForm.reset();
