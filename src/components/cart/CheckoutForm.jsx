@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { useLocalStorage } from '../../hooks/useLocalStorage.js';
 import { USER_KEY } from '../../storageKeys.js';
-import { isValidPhone } from '../../utils/validation.js';
+import { isValidPhone, PHONE_ERROR } from '../../utils/validation.js';
 import Field from '../form/Field.jsx';
+import PhoneField from '../form/PhoneField.jsx';
 
 // Contact details for the order. A signed-in user gets the fields filled in.
 export default function CheckoutForm({ delivery, onDeliveryChange, onSubmit, onBack }) {
@@ -28,7 +29,7 @@ export default function CheckoutForm({ delivery, onDeliveryChange, onSubmit, onB
       newErrors.name = 'Введите имя, минимум 2 символа.';
     }
     if (!isValidPhone(values.phone)) {
-      newErrors.phone = 'Введите телефон в формате +7 (900) 000-00-00.';
+      newErrors.phone = PHONE_ERROR;
     }
 
     setErrors(newErrors);
@@ -43,8 +44,8 @@ export default function CheckoutForm({ delivery, onDeliveryChange, onSubmit, onB
 
       <Field id="checkout-name" label="Имя" name="name" autoComplete="given-name" required
         value={values.name} error={errors.name} onChange={handleChange} />
-      <Field id="checkout-phone" label="Телефон" name="phone" type="tel" autoComplete="tel" required
-        placeholder="+7 (900) 000-00-00" value={values.phone} error={errors.phone} onChange={handleChange} />
+      <PhoneField id="checkout-phone" label="Телефон" name="phone" required
+        value={values.phone} error={errors.phone} onChange={handleChange} />
 
       <fieldset className="order-form__group">
         <legend className="order-form__label">Способ получения</legend>

@@ -80,15 +80,15 @@
    =============================== */
 
 /*
-  On a phone the buttons are in the first row next to the logo.
+  On a phone the buttons are in the first row, between the logo and the menu button.
   min-width and min-height keep the place before React renders them,
   so the header does not jump.
+  Mobile First: narrow buttons here, wider ones from 400px.
 */
 .header-actions {
   display: flex;
   justify-content: flex-end;
-  gap: var(--space-xs);
-  min-width: 122px;
+  min-width: 60px;
   min-height: 40px;
   margin-left: auto;
 }
@@ -99,7 +99,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
+  width: 30px;
   height: 40px;
   padding: 0;
   color: var(--color-on-dark-muted);
@@ -107,6 +107,11 @@
   border: none;
   border-radius: var(--radius-sm);
   cursor: pointer;
+}
+
+/* Below 360px there is no room for three icons: the cabinet opens from the heart */
+.header-actions__link--account {
+  display: none;
 }
 
 .header-actions__link:hover {
@@ -269,12 +274,6 @@
 
 .favorite-text-button--active:hover {
   color: var(--color-primary);
-}
-
-/* Cards without a picture (home page): the heart is in the row of buttons */
-.product-card__actions .product-card__favorite {
-  position: static;
-  margin-left: auto;
 }
 
 /* Place for the button before React renders it */
@@ -965,6 +964,27 @@
 
 .quiz__back {
   margin-top: var(--space-md);
+}
+
+@media (min-width: 360px) {
+  .header-actions {
+    min-width: 90px;
+  }
+
+  .header-actions__link--account {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 400px) {
+  .header-actions {
+    gap: var(--space-xs);
+    min-width: 122px;
+  }
+
+  .header-actions__link {
+    width: 38px;
+  }
 }
 
 @media (min-width: 1200px) {

@@ -133,6 +133,7 @@
 
       <div class="products-grid">
         <article class="product-card product-card--featured">
+          <div class="product-card__favorite" data-favorite="1"></div>
           <span class="product-card__badge">Хит</span>
           <img
             class="product-card__image"
@@ -151,11 +152,11 @@
             <button class="button button--primary product-card__button" type="button" data-product="Чехол для ноутбука 15,6&quot;" data-price="1000">
               Заказать
             </button>
-            <div class="product-card__favorite" data-favorite="1"></div>
           </div>
         </article>
 
         <article class="product-card product-card--new">
+          <div class="product-card__favorite" data-favorite="2"></div>
           <span class="product-card__badge">Новинка</span>
           <img
             class="product-card__image"
@@ -174,11 +175,11 @@
             <button class="button button--primary product-card__button" type="button" data-product="Беспроводная мышь Silent M2" data-price="1500">
               Заказать
             </button>
-            <div class="product-card__favorite" data-favorite="2"></div>
           </div>
         </article>
 
         <article class="product-card product-card--discount">
+          <div class="product-card__favorite" data-favorite="3"></div>
           <span class="product-card__badge">Скидка</span>
           <img
             class="product-card__image"
@@ -200,11 +201,11 @@
             <button class="button button--primary product-card__button" type="button" data-product="Bluetooth-колонка Mini Sound" data-price="2000">
               Заказать
             </button>
-            <div class="product-card__favorite" data-favorite="3"></div>
           </div>
         </article>
 
         <article class="product-card">
+          <div class="product-card__favorite" data-favorite="4"></div>
           <img
             class="product-card__image"
             src="images/lamp.webp"
@@ -222,11 +223,11 @@
             <button class="button button--primary product-card__button" type="button" data-product="Настольная лампа Lumen" data-price="1200">
               Заказать
             </button>
-            <div class="product-card__favorite" data-favorite="4"></div>
           </div>
         </article>
 
         <article class="product-card product-card--sold-out">
+          <div class="product-card__favorite" data-favorite="5"></div>
           <span class="product-card__badge">Нет в наличии</span>
           <img
             class="product-card__image"
@@ -245,11 +246,11 @@
             <button class="button button--primary product-card__button" type="button" disabled>
               Нет в наличии
             </button>
-            <div class="product-card__favorite" data-favorite="5"></div>
           </div>
         </article>
 
         <article class="product-card product-card--new">
+          <div class="product-card__favorite" data-favorite="6"></div>
           <span class="product-card__badge">Новинка</span>
           <img
             class="product-card__image"
@@ -268,7 +269,6 @@
             <button class="button button--primary product-card__button" type="button" data-product="Кабель USB-C плетёный, 2 м" data-price="900">
               Заказать
             </button>
-            <div class="product-card__favorite" data-favorite="6"></div>
           </div>
         </article>
       </div>
@@ -276,7 +276,7 @@
 
     <section class="section" id="quiz">
       <h2 class="section__title">Помощник выбора</h2>
-      <p>Ответьте на три вопроса, и мы подберём подходящие товары.</p>
+      <p class="section__subtitle">Ответьте на три вопроса, и мы подберём подходящие товары.</p>
 
       <!-- React: product quiz (src/components/quiz) -->
       <div id="quiz-root"></div>

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { validateProfile } from '../../utils/validation.js';
 import Field from '../form/Field.jsx';
+import PhoneField from '../form/PhoneField.jsx';
 
 // Sign in without a password: the backend is not connected yet,
 // the user data is saved only in this browser.
@@ -29,15 +30,15 @@ export default function LoginForm({ onLogin }) {
     <form className="account-card order-form" onSubmit={handleSubmit} noValidate>
       <h2 className="account-card__title">Вход в личный кабинет</h2>
       <p className="order-form__note">
-        Учебный вход без пароля: данные сохраняются только в вашем браузере.
+        Вход без пароля: данные сохраняются только в вашем браузере.
       </p>
 
       <Field id="login-name" label="Имя" name="name" autoComplete="given-name" required
         value={values.name} error={errors.name} onChange={handleChange} />
       <Field id="login-email" label="E-mail" name="email" type="email" autoComplete="email" required
         value={values.email} error={errors.email} onChange={handleChange} />
-      <Field id="login-phone" label="Телефон" name="phone" type="tel" autoComplete="tel"
-        placeholder="+7 (900) 000-00-00" value={values.phone} error={errors.phone} onChange={handleChange} />
+      <PhoneField id="login-phone" label="Телефон" name="phone"
+        value={values.phone} error={errors.phone} onChange={handleChange} />
 
       <button className="button button--primary" type="submit">Войти</button>
     </form>
