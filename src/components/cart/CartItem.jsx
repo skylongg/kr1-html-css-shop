@@ -6,7 +6,7 @@ export default function CartItem({ line, onQuantityChange, onRemove }) {
 
   return (
     <li className="cart-item">
-      <img className="cart-item__image" src={product.image} alt="" width="80" height="60" />
+      <img className="cart-item__image" src={product.image} alt={product.alt} width="80" height="60" />
       <div className="cart-item__info">
         <p className="cart-item__title">{product.title}</p>
         <p className="cart-item__price">{formatPrice(product.price)} за шт.</p>
