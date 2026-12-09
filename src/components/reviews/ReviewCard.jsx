@@ -16,7 +16,8 @@ export default function ReviewCard({ review, children }) {
       {review.pros && <p className="review-card__extra"><strong>Достоинства:</strong> {review.pros}</p>}
       {review.cons && <p className="review-card__extra"><strong>Недостатки:</strong> {review.cons}</p>}
       <footer className="review-card__footer">
-        <span className="review-card__author">{review.name}</span>,{' '}
+        <span className="review-card__avatar" aria-hidden="true">{review.name.trim().charAt(0).toUpperCase()}</span>
+        <span className="review-card__author">{review.name}</span>
         <time className="review-card__date" dateTime={review.date.slice(0, 10)}>
           {date.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })}
         </time>

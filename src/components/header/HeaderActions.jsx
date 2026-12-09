@@ -17,7 +17,7 @@ export default function HeaderActions() {
 
   return (
     <>
-      <a className="header-actions__link" href="account.html" aria-label={accountLabel} title={accountLabel}>
+      <a className="header-actions__link header-actions__link--account" href="account.html" aria-label={accountLabel} title={accountLabel}>
         <UserIcon />
       </a>
       <a className="header-actions__link" href="account.html#/favorites" aria-label={favoritesLabel} title={favoritesLabel}>

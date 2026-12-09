@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { validateProfile } from '../../utils/validation.js';
 import Field from '../form/Field.jsx';
+import PhoneField from '../form/PhoneField.jsx';
 
 // Profile: the user can change the data and save it.
 export default function ProfilePage({ user, onSave }) {
@@ -34,8 +35,8 @@ export default function ProfilePage({ user, onSave }) {
         value={values.name} error={errors.name} onChange={handleChange} />
       <Field id="profile-email" label="E-mail" name="email" type="email" autoComplete="email" required
         value={values.email} error={errors.email} onChange={handleChange} />
-      <Field id="profile-phone" label="Телефон" name="phone" type="tel" autoComplete="tel"
-        placeholder="+7 (900) 000-00-00" value={values.phone} error={errors.phone} onChange={handleChange} />
+      <PhoneField id="profile-phone" label="Телефон" name="phone"
+        value={values.phone} error={errors.phone} onChange={handleChange} />
       <Field id="profile-city" label="Город доставки" name="city" autoComplete="address-level2"
         placeholder="Например, Москва" value={values.city} onChange={handleChange} />
 
