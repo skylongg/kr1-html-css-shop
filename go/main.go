@@ -77,13 +77,13 @@ func main() {
 		IsNew:           false,
 	}
 
-	fmt.Println("=== Товар и типы данных ===")
+	fmt.Println("Товар и типы данных:")
 	fmt.Printf("%+v\n", product)
 	fmt.Printf("Title: %T, Price: %T, Rating: %T, IsAvailable: %T, product: %T\n",
 		product.Title, product.Price, product.Rating, product.IsAvailable, product)
 
 	fmt.Println()
-	fmt.Println("=== Функции ===")
+	fmt.Println("Функции:")
 	fmt.Println("Цена:", formatPrice(product.Price))
 	fmt.Println("Скидка:", formatPrice(calculateDiscount(product.Price, product.DiscountPercent)))
 	fmt.Println("Цена со скидкой:", formatPrice(calculateFinalPrice(product.Price, product.DiscountPercent)))
@@ -91,7 +91,7 @@ func main() {
 	fmt.Println(createProductSummary(product))
 
 	fmt.Println()
-	fmt.Println("=== Арифметические операторы: + - * / % ===")
+	fmt.Println("Арифметические операторы (+ - * / %):")
 	count := 2
 	deliveryPrice := 300
 	finalPrice := calculateFinalPrice(product.Price, product.DiscountPercent)
@@ -107,7 +107,7 @@ func main() {
 	fmt.Println("Остаток от деления 2 % 2:", remainder)
 
 	fmt.Println()
-	fmt.Println("=== Операторы сравнения: > < >= <= == != ===")
+	fmt.Println("Операторы сравнения (> < >= <= == !=):")
 	fmt.Println("Дороже 2000 руб.?", product.Price > 2000)
 	fmt.Println("Товары дешевле 5000 руб.?", goodsSum < 5000)
 	fmt.Println("Рейтинг не ниже 4.5?", product.Rating >= 4.5)
@@ -116,7 +116,7 @@ func main() {
 	fmt.Println("Есть скидка?", product.DiscountPercent != 0)
 
 	fmt.Println()
-	fmt.Println("=== Логические операторы: && || ! ===")
+	fmt.Println("Логические операторы (&& || !):")
 	canOrder := product.IsAvailable && count <= 10
 	hasBenefit := product.DiscountPercent > 0 || goodsSum >= 5000
 	isOldModel := !product.IsNew
@@ -125,7 +125,7 @@ func main() {
 	fmt.Println("Не новинка?", isOldModel)
 
 	fmt.Println()
-	fmt.Println("=== Статусы других товаров ===")
+	fmt.Println("Статусы других товаров:")
 	kettle := Product{ID: 5, Title: "Электрический чайник Steel 1,7 л", Price: 3000, IsAvailable: false}
 	mouse := Product{ID: 2, Title: "Беспроводная мышь Silent M2", Price: 1500, IsAvailable: true, IsNew: true}
 	fmt.Println(createProductSummary(kettle))
