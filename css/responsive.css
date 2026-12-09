@@ -31,6 +31,20 @@
     justify-self: start;
   }
 
+  /* Advantages in two columns, icon above the text */
+  .features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .feature {
+    display: block;
+    padding: var(--space-lg);
+  }
+
+  .feature__icon {
+    margin-bottom: var(--space-md);
+  }
+
   /* Hero and product page buttons in one row again */
   .hero__actions,
   .product-details__actions {
@@ -55,6 +69,19 @@
 
   .hero {
     padding: 48px var(--space-xl);
+  }
+
+  /* Call to action: text on the left, buttons on the right */
+  .cta {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 40px 48px;
+  }
+
+  .cta__actions {
+    flex: none;
+    flex-direction: row;
   }
 
   /* Three reviews in a row */
@@ -135,6 +162,18 @@
    =============================== */
 
 @media (min-width: 1024px) {
+  /* Hero: text on the left, photo on the right */
+  .hero {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 48px;
+    padding: 56px 48px;
+  }
+
+  /* Four advantages in one row */
+  .features {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
   /* Three columns of cards */
   .products-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
