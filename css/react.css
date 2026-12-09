@@ -322,6 +322,64 @@
   margin-bottom: var(--space-md);
 }
 
+/* Notice "Товар добавлен в корзину" at the bottom of the screen, above the chat and "Наверх" buttons */
+.cart-notice {
+  position: fixed;
+  right: var(--space-md);
+  bottom: 76px;
+  left: var(--space-md);
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.cart-notice__box {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-md);
+  width: 100%;
+  max-width: 480px;
+  padding: var(--space-md) 48px var(--space-md) var(--space-md);
+  color: var(--color-on-dark);
+  background-color: var(--color-navy);
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 24px rgba(10, 26, 52, 0.3);
+  pointer-events: auto;
+}
+
+.cart-notice__text {
+  flex: 1 1 200px;
+  margin: 0;
+}
+
+.cart-notice__close {
+  position: absolute;
+  top: var(--space-xs);
+  right: var(--space-xs);
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--color-on-dark-muted);
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.cart-notice__close:hover {
+  color: var(--color-on-dark);
+}
+
+.cart-notice__close:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
 /* Panel on the right side, full height */
 .cart-drawer {
   width: min(100%, 440px);

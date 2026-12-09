@@ -11,6 +11,9 @@ import CartItem from './CartItem.jsx';
 import CheckoutForm from './CheckoutForm.jsx';
 import PromoField from './PromoField.jsx';
 
+// Imitation of sending the order: the backend is not connected yet.
+const SENDING_DELAY = 1200;
+
 // Cart panel on the right side of the screen.
 // <dialog> with showModal() keeps the focus inside and closes on Esc.
 export default function CartDrawer() {
@@ -69,6 +72,8 @@ function CartPanel({ onClose }) {
   const [step, setStep] = useState('cart');
   const [delivery, setDelivery] = useState('pickup');
   const [lastOrder, setLastOrder] = useState(null);
+  // Contact details of the order that is being sent now.
+  const [sendingContact, setSendingContact] = useState(null);
 
   const lines = getCartLines(cart, products);
   const goodsSum = sumLines(lines);
@@ -102,6 +107,19 @@ function CartPanel({ onClose }) {
     setStep('done');
   }
 
+  // "Отправляем заказ…" for 1.2 s, then the order is saved.
+  // If the panel is closed during sending, the timer is cleared and the cart stays.
+  useEffect(() => {
+    if (!sendingContact) {
+      return;
+    }
+    const timer = setTimeout(() => {
+      placeOrder(sendingContact);
+      setSendingContact(null);
+    }, SENDING_DELAY);
+    return () => clearTimeout(timer);
+  }, [sendingContact]);
+
   let body;
   if (step === 'done') {
     body = (
@@ -129,7 +147,8 @@ function CartPanel({ onClose }) {
       <CheckoutForm
         delivery={delivery}
         onDeliveryChange={setDelivery}
-        onSubmit={placeOrder}
+        isSending={sendingContact !== null}
+        onSubmit={setSendingContact}
         onBack={() => setStep('cart')}
       />
     );
@@ -197,8 +216,9 @@ function CartPanel({ onClose }) {
               Оформить заказ
             </button>
           ) : (
-            <button key="submit" className="button button--primary cart-drawer__main" type="submit" form="cart-checkout-form">
-              Подтвердить заказ
+            <button key="submit" className="button button--primary cart-drawer__main" type="submit" form="cart-checkout-form"
+              disabled={sendingContact !== null}>
+              {sendingContact ? 'Отправляем заказ…' : 'Подтвердить заказ'}
             </button>
           )}
         </div>

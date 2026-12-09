@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import Account from './components/account/Account.jsx';
 import AddToCartButton from './components/cart/AddToCartButton.jsx';
 import CartDrawer from './components/cart/CartDrawer.jsx';
+import CartNotice from './components/cart/CartNotice.jsx';
 import ChatWidget from './components/chat/ChatWidget.jsx';
 import Catalog from './components/catalog/Catalog.jsx';
 import FavoriteButton from './components/favorites/FavoriteButton.jsx';
@@ -31,7 +32,12 @@ function mountAll(selector, getComponent) {
 mount('#header-actions-root', <HeaderActions />);
 mount('#catalog-root', <Catalog />);
 mount('#account-root', <Account />);
-mount('#cart-root', <CartDrawer />);
+mount('#cart-root', (
+  <>
+    <CartDrawer />
+    <CartNotice />
+  </>
+));
 mount('#chat-root', <ChatWidget />);
 mount('#reviews-root', <Reviews />);
 mount('#quiz-root', <ProductQuiz />);
