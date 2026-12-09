@@ -103,7 +103,8 @@
         <p class="product-details__stock">В наличии</p>
 
         <div class="product-details__actions">
-          <a class="button button--primary" href="order.html">Оформить заявку</a>
+          <div class="product-details__cart" data-add-to-cart="1"></div>
+          <a class="button button--secondary" href="order.html">Оформить заявку</a>
           <div class="product-details__favorite" data-favorite="1" data-with-text></div>
           <a class="button button--secondary" href="catalog.html">Вернуться в каталог</a>
         </div>
@@ -270,6 +271,9 @@
   </footer>
 
   <a class="button button--primary to-top" href="#top" aria-label="Наверх"><span aria-hidden="true">↑</span> <span class="to-top__text">Наверх</span></a>
+
+  <!-- React: cart panel (src/components/cart) -->
+  <div id="cart-root"></div>
 
 </body>
 </html>

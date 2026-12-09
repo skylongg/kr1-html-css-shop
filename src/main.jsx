@@ -1,6 +1,8 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import Account from './components/account/Account.jsx';
+import AddToCartButton from './components/cart/AddToCartButton.jsx';
+import CartDrawer from './components/cart/CartDrawer.jsx';
 import Catalog from './components/catalog/Catalog.jsx';
 import FavoriteButton from './components/favorites/FavoriteButton.jsx';
 import HeaderActions from './components/header/HeaderActions.jsx';
@@ -26,8 +28,14 @@ function mountAll(selector, getComponent) {
 mount('#header-actions-root', <HeaderActions />);
 mount('#catalog-root', <Catalog />);
 mount('#account-root', <Account />);
+mount('#cart-root', <CartDrawer />);
 
 // Hearts on the static product cards: <div data-favorite="3"></div>.
 mountAll('[data-favorite]', (container) => (
   <FavoriteButton productId={Number(container.dataset.favorite)} withText={'withText' in container.dataset} />
+));
+
+// "В корзину" on the product page: <div data-add-to-cart="1"></div>.
+mountAll('[data-add-to-cart]', (container) => (
+  <AddToCartButton productId={Number(container.dataset.addToCart)} />
 ));

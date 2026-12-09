@@ -1,4 +1,5 @@
 import { formatPrice } from '../../utils/format.js';
+import AddToCartButton from '../cart/AddToCartButton.jsx';
 import FavoriteButton from '../favorites/FavoriteButton.jsx';
 
 // Badge text and card modifier for each label from products.json.
@@ -46,6 +47,7 @@ export default function ProductCard({ product }) {
 
       <div className="product-card__actions">
         <a className="button button--secondary" href="product.html">Подробнее</a>
+        <AddToCartButton productId={product.id} isAvailable={product.isAvailable} />
       </div>
     </article>
   );
