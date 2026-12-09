@@ -32,6 +32,36 @@ function formatNumber(value) {
   return value.toLocaleString('ru-RU');
 }
 
+// Sample backend on Go (backend/handlers.go). It is not a real server:
+// on a click the browser console shows which Go function the backend
+// would call, its code and the result.
+let goSource = null;
+
+// Code of one Go function (with its comment) from backend/handlers.go.
+function getGoFunction(name) {
+  if (!goSource) {
+    goSource = fetch('backend/handlers.go').then((response) => response.text());
+  }
+
+  return goSource.then((text) => {
+    const start = text.indexOf('// ' + name + ' ');
+    const end = text.indexOf('\n}\n', start);
+    return text.slice(start, end + 2);
+  });
+}
+
+// Prints the Go function and its result to the browser console.
+function logBackend(request, name, result) {
+  getGoFunction(name)
+    .catch(() => 'Код функции — в файле backend/handlers.go')
+    .then((code) => {
+      console.group('Go backend: ' + request + ' → ' + name + '()');
+      console.log(code);
+      console.log('Результат:', result);
+      console.groupEnd();
+    });
+}
+
 // The dialog exists only on index.html.
 if (orderDialog) {
   // Delivery and promo code settings.
@@ -109,6 +139,8 @@ if (orderDialog) {
 
       // Открываем модальное окно.
       orderDialog.showModal();
+
+      logBackend('POST /api/click', 'HandleClick', 'Открыта форма заказа: ' + productName);
     });
   });
 
@@ -157,6 +189,10 @@ if (orderDialog) {
     }
 
     updateTotal();
+
+    if (code) {
+      logBackend('POST /api/promo', 'CheckPromo', discountPercent);
+    }
   }
 
   promoButton.addEventListener('click', applyPromo);
@@ -214,6 +250,17 @@ if (orderDialog) {
   });
 }
 
+// Product of the order: hidden field in the dialog or the select on order.html.
+function getOrderProduct() {
+  const select = orderForm.elements.product;
+
+  if (select) {
+    return select.selectedOptions[0].text;
+  }
+
+  return orderForm.elements['selected-product'].value;
+}
+
 // The form is on index.html (in the dialog) and on order.html.
 if (orderForm) {
   // Hide the error as soon as the field is filled correctly.
@@ -247,6 +294,11 @@ if (orderForm) {
       invalidFields[0].focus();
       return;
     }
+
+    // The order goes to the backend before the form is cleared.
+    const quantity = orderForm.elements.quantity ? Number(orderForm.elements.quantity.value) : 1;
+    logBackend('POST /api/order', 'HandleOrder',
+      'Заявка принята: ' + orderForm.elements.name.value + ', «' + getOrderProduct() + '» × ' + quantity);
 
     // Очищаем форму.
     orderForm.reset();

@@ -34,6 +34,7 @@ GitHub Pages: https://skylongg.github.io/kr1-html-css-shop/
 - `js/menu.js` — открытие и закрытие меню на телефоне;
 - `images/` — папка для изображений;
 - `fonts/` — шрифт Golos Text и его лицензия;
+- `backend/` — пример функций backend на Go (`handlers.go`);
 - `lighthouse/` — скриншоты отчётов Lighthouse;
 - `screenshots/` — скриншоты проверки адаптивности;
 - `README.md` — описание проекта;
@@ -346,6 +347,21 @@ Responsive images — какой файл выбирает браузер на �
 ```text
 Bluetooth-колонка Mini Sound, 2 000 руб. Статус: В наличии, скидка 20%.
 ```
+
+
+### Backend на Go (пример)
+
+В файле `backend/handlers.go` — пример функций backend на Go. Это не рабочий сервер, а образец: при нажатии кнопок на сайте в консоли браузера (DevTools → Console) показывается, какую функцию вызвал бы backend, её код и результат. Работает и на GitHub Pages.
+
+| Кнопка | Запрос | Функция на Go | Результат в консоли |
+|---|---|---|---|
+| «Заказать» в карточке товара | `POST /api/click` | `HandleClick(product)` | `Открыта форма заказа: …` |
+| «Применить» у промокода | `POST /api/promo` | `CheckPromo(code)` | `10` для `SHOP10`, иначе `0` |
+| «Отправить заявку» | `POST /api/order` | `HandleOrder(order)` | `Заявка принята: Анна, «…» × 1` |
+
+В `js/main.js` за это отвечает функция `logBackend()`: она берёт код нужной функции из `backend/handlers.go` и выводит его в консоль вместе с результатом (`console.group`).
+
+Как проверить: открыть сайт, открыть DevTools → Console, нажать «Заказать», применить промокод `SHOP10` и отправить заявку.
 
 ## Автор
 
