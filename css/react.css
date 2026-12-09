@@ -69,10 +69,17 @@
   color: var(--color-muted);
 }
 
-/* Narrower card buttons: "Подробнее" and "В корзину" fit in one row */
+/* Narrower card buttons: they fit into a half-screen card on a phone */
 .product-card__actions .button {
-  padding-right: 14px;
-  padding-left: 14px;
+  padding: 8px;
+  font-size: 14px;
+}
+
+@media (min-width: 640px) {
+  .product-card__actions .button {
+    padding: 10px 14px;
+    font-size: 16px;
+  }
 }
 
 /* ===============================
