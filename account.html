@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <!-- The "js" class is added before the page is drawn, so the menu does not jump -->
+  <script>document.documentElement.classList.add('js');</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Личный кабинет покупателя учебного интернет-магазина.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Учебный интернет-магазин">
+  <meta property="og:description" content="Учебный frontend-проект интернет-магазина.">
+  <meta property="og:image" content="https://skylongg.github.io/kr1-html-css-shop/images/preview.jpg">
+  <title>Личный кабинет — Учебный интернет-магазин</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=7">
+  <link rel="stylesheet" href="css/react.css?v=7">
+  <link rel="stylesheet" href="css/responsive.css?v=7">
+  <script src="js/menu.js?v=7" defer></script>
+  <script src="js/react/app.js?v=7" defer></script>
+</head>
+<body>
+
+  <header class="site-header" id="top">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="index.html">
+        <img class="site-header__logo-mark" src="images/logo.svg" alt="" width="36" height="36">
+        <span>Shop<span class="site-header__logo-accent">Project</span></span>
+      </a>
+
+      <!-- React: account, favorites and cart buttons (src/components/header) -->
+      <div class="header-actions" id="header-actions-root"></div>
+
+      <button class="site-header__toggle" type="button" aria-label="Меню" aria-expanded="false" aria-controls="site-nav">
+        <span class="site-header__toggle-icon" aria-hidden="true"></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="index.html">Главная</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="catalog.html">Каталог</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="order.html">Заказ</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="contacts.html">Контакты</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="index.html#advantages">Преимущества</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="index.html#popular">Популярные товары</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="index.html#contacts">Обратная связь</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a class="breadcrumbs__link" href="index.html">Главная</a>
+      <span class="breadcrumbs__current" aria-current="page">Личный кабинет</span>
+    </nav>
+
+    <section class="section">
+      <h1>Личный кабинет</h1>
+
+      <!-- React renders the cabinet here (src/components/account) -->
+      <div id="account-root">
+        <noscript>
+          <p>Для работы личного кабинета включите JavaScript.</p>
+        </noscript>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__grid">
+        <div class="site-footer__about">
+          <a class="site-footer__logo" href="index.html">
+            <img class="site-footer__logo-mark" src="images/logo.svg" alt="" width="36" height="36">
+            <span>Shop<span class="site-footer__logo-accent">Project</span></span>
+          </a>
+          <p class="site-footer__text">
+            Учебный интернет-магазин: электроника, аксессуары и товары для дома.
+            Проект по дисциплине «Фронтенд и бэкенд разработка».
+          </p>
+        </div>
+
+        <nav aria-label="Разделы сайта">
+          <h2 class="site-footer__title">Разделы</h2>
+          <ul class="site-footer__list">
+            <li class="site-footer__item"><a class="site-footer__link" href="index.html">Главная</a></li>
+            <li class="site-footer__item"><a class="site-footer__link" href="catalog.html">Каталог</a></li>
+            <li class="site-footer__item"><a class="site-footer__link" href="index.html#popular">Популярные товары</a></li>
+            <li class="site-footer__item"><a class="site-footer__link" href="index.html#reviews">Отзывы покупателей</a></li>
+            <li class="site-footer__item"><a class="site-footer__link" href="order.html">Оформить заявку</a></li>
+            <li class="site-footer__item"><a class="site-footer__link" href="contacts.html">Контакты</a></li>
+            <li class="site-footer__item"><a class="site-footer__link" href="contacts.html#faq">Частые вопросы</a></li>
+            <li class="site-footer__item"><a class="site-footer__link" href="contacts.html#feedback">Обратная связь</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h2 class="site-footer__title">Контакты</h2>
+          <ul class="site-footer__list">
+            <li class="site-footer__item site-footer__item--contact"><svg class="site-footer__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>г. Москва, Новослободская ул., 23</li>
+            <li class="site-footer__item site-footer__item--contact"><svg class="site-footer__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><a class="site-footer__link" href="tel:+79000000000">+7 (900) 000-00-00</a></li>
+            <li class="site-footer__item site-footer__item--contact"><svg class="site-footer__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Пн–Пт 9:00–18:00</li>
+            <li class="site-footer__item site-footer__item--contact"><svg class="site-footer__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a class="site-footer__link" href="mailto:info@example.com">info@example.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="site-footer__bottom">
+        <p>&copy; 2026 ShopProject. Все права защищены.</p>
+        <p>Дисциплина: Фронтенд и бэкенд разработка</p>
+      </div>
+    </div>
+  </footer>
+
+  <a class="button button--primary to-top" href="#top" aria-label="Наверх"><span aria-hidden="true">↑</span> <span class="to-top__text">Наверх</span></a>
+
+</body>
+</html>
