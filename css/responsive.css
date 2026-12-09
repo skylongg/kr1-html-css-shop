@@ -94,6 +94,26 @@
     right: var(--space-xl);
     bottom: var(--space-xl);
   }
+
+  /* Footer: about block on top, sections and contacts in two columns */
+  .site-footer {
+    padding-right: var(--space-lg);
+    padding-bottom: 88px;
+    padding-left: var(--space-lg);
+  }
+
+  .site-footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .site-footer__about {
+    grid-column: 1 / -1;
+  }
+
+  .site-footer__bottom {
+    flex-direction: row;
+    justify-content: space-between;
+  }
 }
 
 /* ===============================
@@ -127,6 +147,15 @@
   /* Order page: form on the left, steps on the right */
   .order-layout {
     grid-template-columns: 2fr 1fr;
+  }
+
+  /* Footer: three columns in one row */
+  .site-footer__grid {
+    grid-template-columns: 2fr 1fr 1.3fr;
+  }
+
+  .site-footer__about {
+    grid-column: auto;
   }
 }
 

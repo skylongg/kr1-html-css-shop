@@ -10,16 +10,19 @@
   <meta property="og:image" content="https://skylongg.github.io/kr1-html-css-shop/images/preview.jpg">
   <title>Каталог товаров — Учебный интернет-магазин</title>
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=4">
-  <link rel="stylesheet" href="css/responsive.css?v=4">
-  <script src="js/data.js?v=4" defer></script>
-  <script src="js/main.js?v=4" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/responsive.css?v=5">
+  <script src="js/data.js?v=5" defer></script>
+  <script src="js/main.js?v=5" defer></script>
 </head>
 <body>
 
   <header class="site-header" id="top">
     <div class="site-header__inner">
-      <a class="site-header__logo" href="index.html">Shop<span class="site-header__logo-accent">Project</span></a>
+      <a class="site-header__logo" href="index.html">
+        <img class="site-header__logo-mark" src="images/logo.svg" alt="" width="36" height="36">
+        <span>Shop<span class="site-header__logo-accent">Project</span></span>
+      </a>
 
       <nav class="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
@@ -280,8 +283,49 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 Учебный проект. Все права защищены.</p>
-    <p>Дисциплина: Фронтенд и бэкенд разработка</p>
+    <div class="site-footer__inner">
+      <div class="site-footer__grid">
+        <div class="site-footer__about">
+          <a class="site-footer__logo" href="index.html">
+            <img class="site-footer__logo-mark" src="images/logo.svg" alt="" width="36" height="36">
+            <span>Shop<span class="site-footer__logo-accent">Project</span></span>
+          </a>
+          <p class="site-footer__text">
+            Учебный интернет-магазин: электроника, аксессуары и товары для дома.
+            Проект по дисциплине «Фронтенд и бэкенд разработка».
+          </p>
+        </div>
+
+        <nav aria-label="Разделы сайта">
+          <h2 class="site-footer__title">Разделы</h2>
+          <ul class="site-footer__list">
+            <li class="site-footer__item"><a class="site-footer__link" href="index.html">Главная</a></li>
+            <li class="site-footer__item"><a class="site-footer__link" href="catalog.html">Каталог</a></li>
+            <li class="site-footer__item"><a class="site-footer__link" href="index.html#popular">Популярные товары</a></li>
+            <li class="site-footer__item"><a class="site-footer__link" href="index.html#reviews">Отзывы покупателей</a></li>
+            <li class="site-footer__item"><a class="site-footer__link" href="order.html">Оформить заявку</a></li>
+            <li class="site-footer__item"><a class="site-footer__link" href="contacts.html">Контакты</a></li>
+            <li class="site-footer__item"><a class="site-footer__link" href="contacts.html#faq">Частые вопросы</a></li>
+            <li class="site-footer__item"><a class="site-footer__link" href="contacts.html#feedback">Обратная связь</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h2 class="site-footer__title">Контакты</h2>
+          <ul class="site-footer__list">
+            <li class="site-footer__item site-footer__item--contact"><svg class="site-footer__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>г. Москва, учебный проект</li>
+            <li class="site-footer__item site-footer__item--contact"><svg class="site-footer__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><a class="site-footer__link" href="tel:+79000000000">+7 (900) 000-00-00</a></li>
+            <li class="site-footer__item site-footer__item--contact"><svg class="site-footer__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Пн–Пт 9:00–18:00</li>
+            <li class="site-footer__item site-footer__item--contact"><svg class="site-footer__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a class="site-footer__link" href="mailto:info@example.com">info@example.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="site-footer__bottom">
+        <p>&copy; 2026 ShopProject. Все права защищены.</p>
+        <p>Дисциплина: Фронтенд и бэкенд разработка</p>
+      </div>
+    </div>
   </footer>
 
   <a class="button button--primary to-top" href="#top"><span aria-hidden="true">↑</span> Наверх</a>
