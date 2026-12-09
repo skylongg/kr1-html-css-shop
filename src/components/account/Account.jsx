@@ -6,12 +6,14 @@ import LoginForm from './LoginForm.jsx';
 import NotFoundPage from './NotFoundPage.jsx';
 import OrdersPage from './OrdersPage.jsx';
 import ProfilePage from './ProfilePage.jsx';
+import ReviewsPage from './ReviewsPage.jsx';
 
 // Sections of the cabinet: link text and address after #.
 const SECTIONS = [
   { path: '/', title: 'Профиль' },
   { path: '/orders', title: 'Мои заказы' },
   { path: '/favorites', title: 'Избранное' },
+  { path: '/reviews', title: 'Мои отзывы' },
 ];
 
 // Personal account on account.html.
@@ -47,6 +49,7 @@ export default function Account() {
             <Route path="/" element={<ProfilePage user={user} onSave={setUser} />} />
             <Route path="/orders" element={<OrdersPage />} />
             <Route path="/favorites" element={<FavoritesPage />} />
+            <Route path="/reviews" element={<ReviewsPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </div>
